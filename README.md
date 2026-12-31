@@ -1,5 +1,5 @@
 # Roman's film list
 
-A phone page with video scripts, shot lists and a teleprompter.
+Video scripts, shot lists and a teleprompter: https://marcojump2media.github.io/roman-socialmedia-app/
 
-Edit `src/src.html` (the videos are in the `BASE` list), then run `python3 build.py` to rebuild `index.html`. Keep each video's `id` the same so saved ticks stay with it.
+To change the videos, edit `src/videos.json` and run `python3 build.py`. Details are in `CLAUDE.md`.

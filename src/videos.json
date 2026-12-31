@@ -1,0 +1,270 @@
+[
+  {
+    "id": "cool-bedroom",
+    "type": "sleep",
+    "hook": "Night shift and hot flashes. Here’s how I’d set up your bedroom.",
+    "script": [
+      "You’re trying to sleep at 9 a.m. The sun is up, the neighbor is mowing, and your body just turned the heat on. Great.",
+      "One. Cool the room. Sixty-five to sixty-eight degrees if you can.",
+      "Two. A fan, pointed at your face.",
+      "Three. Your own blanket. Sharing is sweet. Sleeping is sweeter.",
+      "Four. Blackout curtains. If you can see your hand, keep going.",
+      "Five. Water, a towel and a dry shirt next to the bed. A night sweat should cost you two minutes, not an hour.",
+      "None of this fixes menopause. It just stops your bedroom from making it worse.",
+      "Comment SHIFT and tell me your schedule."
+    ],
+    "shots": [
+      "You in a dark bedroom, opening line to camera",
+      "Hand turning the thermostat down",
+      "Fan switching on",
+      "Curtains closing until the screen goes dark",
+      "Water, towel and shirt on the nightstand",
+      "Back to camera for the last two lines"
+    ],
+    "caption": "Sleeping at 9 a.m. is hard enough without a hot flash.\n\nSave this for your next run of nights. Comment SHIFT and tell me your schedule.",
+    "why": "Your night-shift sleep reels are your most watched. This one speaks to women dealing with hot flashes too.",
+    "src": [
+      "Cooling tips: University of Arizona",
+      "https://apal.arizona.edu/sites/default/files/2026-08/APAL-Sleep-Strategies-for-Hot-Flashes-Night-Sweats-Perimenopause-Menopause.pdf"
+    ]
+  },
+  {
+    "id": "three-lifts",
+    "type": "lift",
+    "hook": "You just worked 12 hours. Do these 3 lifts and go to bed.",
+    "script": [
+      "I’m not asking for an hour. I’m asking for twenty minutes, and then you can disappear.",
+      "Goblet squat. Three sets of eight.",
+      "One-arm row. Three sets of eight each side.",
+      "Romanian deadlift. Three sets of eight.",
+      "Pick a weight where the last two reps make you go quiet.",
+      "That’s legs, back and hips. That’s most of what gets you off the floor when you’re eighty.",
+      "And if you’re so tired you’re seeing double, skip it. Sleep wins that fight every time.",
+      "Save this for after your next shift."
+    ],
+    "shots": [
+      "Drop a work bag on the floor, then the opening line",
+      "Goblet squat, side angle, 3 reps",
+      "One-arm row, front angle, 3 reps",
+      "Romanian deadlift, side angle, 3 reps",
+      "To camera for the skip-it line",
+      "Lights off, walk out"
+    ],
+    "caption": "20 minutes. 3 lifts. Then bed.\n\nGoblet squat 3x8\nOne-arm row 3x8 each side\nRomanian deadlift 3x8\n\nSave it for after your next shift.",
+    "why": "Short, clear and easy to save for later."
+  },
+  {
+    "id": "same-barbell",
+    "type": "sci",
+    "hook": "Different drop, same barbell.",
+    "script": [
+      "After forty, a man’s testosterone drops about one percent a year. Slow leak. He will still tell you about it for an hour.",
+      "Menopause is not a slow leak. Estrogen falls over a few years, and sleep, muscle and bone all feel it.",
+      "So no, it’s not the same thing. Guys, we don’t “go through it too.”",
+      "But here’s where it meets. Both of you are losing muscle you’ll want later. And both of you get the same answer.",
+      "Pick up something heavy. Put it down. Come back in two days.",
+      "Different drop. Same barbell.",
+      "Follow along. I’m making this a series."
+    ],
+    "shots": [
+      "Loaded barbell on the floor, you standing over it",
+      "To camera for the slow leak line, completely straight face",
+      "Draw two lines on a whiteboard, one gentle, one steep",
+      "One heavy deadlift, no talking",
+      "Last line to camera, then walk off"
+    ],
+    "caption": "Men lose hormones slowly. Women don’t get that courtesy.\n\nDifferent drop, same barbell. Part 1.",
+    "why": "Your angle: take menopause seriously, and never pretend it’s the same for men.",
+    "src": [
+      "Testosterone figure: Mayo Clinic",
+      "https://www.mayoclinic.org/healthy-lifestyle/mens-health/in-depth/male-menopause/art-20048056"
+    ]
+  },
+  {
+    "id": "yes-a-man",
+    "type": "me",
+    "hook": "Yes, I’m a man who coaches menopause. I’ve heard the jokes. Some were good.",
+    "script": [
+      "I’ve never had a hot flash. I’m not going to pretend I know how it feels.",
+      "Here’s what I do know. How to load a squat. How to build a week around bad sleep. How to read a study without panicking.",
+      "You already know what menopause feels like. You don’t need me to explain it to you.",
+      "You need someone who takes it seriously, writes the plan, and tells you the truth when you’re sandbagging.",
+      "That part, I’m good at.",
+      "Ask me anything in the comments. The jokes are welcome too. The bar is high."
+    ],
+    "shots": [
+      "Close up, deadpan, opening line",
+      "Cut wider for “here’s what I do know”",
+      "Quick clips: loading a bar, writing a plan, reading",
+      "Close up again for the last three lines"
+    ],
+    "caption": "I get asked about this a lot. Fair question.\n\nAsk me anything below. Best joke gets pinned.",
+    "why": "It answers the question everyone has, with your sense of humor."
+  },
+  {
+    "id": "three-on-four-off",
+    "type": "sleep",
+    "hook": "Three nights on, four off. Here’s where lifting goes.",
+    "script": [
+      "Nights one, two and three. You work. You eat. You sleep. That’s the program. Nobody’s handing out medals for burpees at 8 a.m.",
+      "First day off. You’re a ghost. Go for a walk, get some daylight.",
+      "Second day off. Lift. Full body, forty minutes.",
+      "Third day off. Easy day.",
+      "Fourth day off. Lift again.",
+      "That’s two real sessions a week. Every week. For years.",
+      "Two you actually do beats five you feel guilty about.",
+      "What’s your rotation? Put it in the comments and I’ll tell you where I’d put the lifting."
+    ],
+    "shots": [
+      "Seven sticky notes or squares on a wall, opening line",
+      "Point to the three nights",
+      "Walking outside in daylight",
+      "Two quick lifting clips for days 2 and 4",
+      "To camera for “two you actually do”"
+    ],
+    "caption": "3 on, 4 off:\nNights: work, eat, sleep\nOff day 1: walk\nOff day 2: lift\nOff day 3: easy\nOff day 4: lift\n\nTell me your rotation and I’ll tell you where I’d put it.",
+    "why": "People love to share their schedule. Answer every comment."
+  },
+  {
+    "id": "five-pounds",
+    "type": "lift",
+    "hook": "Your 5-pound dumbbells miss you. Leave them.",
+    "script": [
+      "Your purse weighs more than that. You carry it with one finger.",
+      "Here’s how to pick a weight that does something.",
+      "Do eight reps. Then ask yourself, honestly, how many more could I have done?",
+      "If the answer is ten, that was a warm-up.",
+      "If the answer is two, that’s your weight. Write it down.",
+      "When two turns into four, go heavier.",
+      "You won’t wake up huge. I’ve been trying to wake up huge for years. It doesn’t happen by accident.",
+      "Send this to a friend who’s still curling the pink ones."
+    ],
+    "shots": [
+      "Tiny dumbbells alone on the floor, slow zoom",
+      "Lift a purse or gym bag with one finger",
+      "8 reps with a real weight, last two slow",
+      "Write the number in a notebook",
+      "Deadpan to camera for “wake up huge”"
+    ],
+    "caption": "How to pick a weight:\n8 reps, then ask how many more you had.\n10 more? Warm-up.\n2 more? That’s the one.\n\nSend it to a friend.",
+    "why": "Funny, useful and easy to send to a friend."
+  },
+  {
+    "id": "coffee-study",
+    "type": "sci",
+    "hook": "I read the study so you don’t have to. This one’s about your coffee.",
+    "script": [
+      "Researchers gave people 400 milligrams of caffeine. A couple of big coffees.",
+      "Some had it right at bedtime. Some three hours before. Some six hours before.",
+      "Six hours before bed still cost them more than an hour of sleep.",
+      "The rude part? They didn’t notice. They thought they slept fine.",
+      "It’s a small study. Twelve people. But if you work nights, do the math backward. In bed at 9 a.m.? That’s no big coffee after 3.",
+      "I know. I’m sorry. I don’t make the rules, I just read them out loud.",
+      "Follow for the next one."
+    ],
+    "shots": [
+      "You holding a coffee, opening line",
+      "Paper or phone with the study on it",
+      "Text on screen: 6 hours before = 1+ hour lost",
+      "Look at the coffee. Put it down slowly."
+    ],
+    "caption": "400 mg of caffeine, 6 hours before bed, cost people more than an hour of sleep. They didn’t even notice.\n\nSmall study, 12 people. Still moving my coffee.",
+    "why": "First in a weekly series. One paper, one takeaway, no hype.",
+    "src": [
+      "Study summary: American Academy of Sleep Medicine",
+      "https://aasm.org/late-afternoon-and-early-evening-caffeine-can-disrupt-sleep-at-night/"
+    ]
+  },
+  {
+    "id": "too-much",
+    "type": "me",
+    "hook": "Things I care about too much: sleep, squats, and Brandon Sanderson.",
+    "script": [
+      "Sleep. I will leave your party at nine thirty. I had a great time. Goodnight.",
+      "Squats. If you stop two inches high, I’ll be polite about it. But I saw it. And I’ll remember.",
+      "Brandon Sanderson. The Way of Kings is a thousand pages. You could read it or you could do weighted carries with it. I recommend both.",
+      "I think you should care about something a little too much. It’s good for you. People can tell.",
+      "What’s yours? Wrong answers get a follow-up question."
+    ],
+    "shots": [
+      "To camera, very serious",
+      "Leaving a room, coat on",
+      "Squat, then a slow look at the camera",
+      "Carry the book like a dumbbell",
+      "Soft close up for “care about something”"
+    ],
+    "caption": "Sleep, squats, Sanderson.\n\nWhat do you care about too much?",
+    "why": "No advice in this one, just you. Change the details so they’re true."
+  },
+  {
+    "id": "3am-food",
+    "type": "sleep",
+    "hook": "What to eat at 3 a.m. when the vending machine is winning.",
+    "script": [
+      "It’s 3 a.m. You’re looking at a honey bun. The honey bun is looking at you.",
+      "Here’s what I’d pack instead.",
+      "Greek yogurt. Two boiled eggs. Beef jerky. Cottage cheese, if you’re brave.",
+      "Pick one with protein. Add a piece of fruit. Done.",
+      "Protein keeps you full longer, and it’s what your muscle is made from. During menopause, that muscle is harder to hang on to, so feed it.",
+      "Keep it small. A huge meal at 3 a.m. and then trying to sleep at 9 is its own punishment.",
+      "And if you eat the honey bun, you eat the honey bun. Just don’t let it be a nightly relationship.",
+      "What’s in your bag tonight?"
+    ],
+    "shots": [
+      "Stare down a vending machine or a honey bun",
+      "Each food landing on the counter, one by one",
+      "Pack a small lunch bag",
+      "Deadpan last line, honey bun in hand"
+    ],
+    "caption": "3 a.m. bag:\nGreek yogurt\n2 boiled eggs\nJerky\nCottage cheese\n+ a piece of fruit\n\nWhat’s in yours tonight?",
+    "why": "A real problem every night-shift worker has, and an easy question to answer in the comments."
+  },
+  {
+    "id": "bone-density",
+    "type": "lift",
+    "hook": "Bone density: the least exciting thing I will ever beg you to care about.",
+    "script": [
+      "Nobody posts a bone scan selfie. I get it. Stay with me for thirty seconds.",
+      "Researchers took 101 women past menopause with low bone mass. Half lifted heavy, twice a week, thirty minutes. Half did light exercise at home.",
+      "Eight months later, the light group’s spine had lost about one percent. The heavy group’s had gained almost three.",
+      "Up. After menopause.",
+      "Now, they were coached the whole way. So don’t go max out alone tonight. If you’ve got osteoporosis, talk to your doctor first, then get someone to teach you.",
+      "But please. Lift something that scares you a little.",
+      "If you want help starting, my link’s in the bio."
+    ],
+    "shots": [
+      "Extremely bored face, opening line",
+      "Text on screen: 101 women, 8 months, 2x a week",
+      "Text on screen: light −1.2%, heavy +2.9% (spine)",
+      "A heavy, clean deadlift",
+      "Sincere, close up, for “but please”"
+    ],
+    "caption": "101 women past menopause. 8 months. 2 short heavy sessions a week.\nSpine bone density: +2.9%. The light exercise group: −1.2%.\n\nThey were supervised, so get coached. LIFTMOR trial, 2017.",
+    "why": "One strong study, explained without the jargon.",
+    "src": [
+      "LIFTMOR trial",
+      "https://pubmed.ncbi.nlm.nih.gov/28975661/"
+    ]
+  },
+  {
+    "id": "tell-me-your-shift",
+    "type": "sleep",
+    "hook": "48/96, Kelly, or straight nights? Tell me your shift.",
+    "script": [
+      "Every sleep tip online is written for someone who gets home at five thirty and owns a candle.",
+      "That’s not you.",
+      "So here’s the deal. Comment your schedule. When you work, when you get home, and what’s hardest right now.",
+      "I’ll pick one, and build the sleep and the lifting around it. In a video. For free.",
+      "If your schedule is truly evil, even better. I like a puzzle.",
+      "Go."
+    ],
+    "shots": [
+      "To camera, walking toward it",
+      "Blow out a candle, no expression",
+      "Scroll through comments on your phone",
+      "Point down for the last word"
+    ],
+    "caption": "Drop your schedule:\n1. When you work\n2. When you get home\n3. What’s hardest right now\n\nI’ll build one of them into a video.",
+    "why": "Your 48/96 and Kelly schedule reels did well. The comments give you your next videos."
+  }
+]
