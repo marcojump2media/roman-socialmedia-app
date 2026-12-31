@@ -175,7 +175,7 @@ function home(){
  <div class="in"><div class="tabs">${Object.keys(F).map(k=>`<button data-f="${k}" aria-pressed="${k===filter}">${F[k]} ${n(k)}</button>`).join('')}</div>
  ${list.length?`<ul class="cards">${list.map(v=>`<li><a href="#v-${esc(v.id)}" style="${col(v.type)}"><h3>${esc(v.hook||'Untitled idea')}</h3><div><span>${T[v.type][0]}</span><span>${filter==='all'&&v.status!=='todo'?F[v.status]:v.done.length?v.done.length+' of '+v.shots.length+' shots':v.shots.length+' shots'}</span></div></a></li>`).join('')}</ul>`:`<p class="empty">${filter==='posted'?'Nothing posted yet. Mark a video Posted and it moves here.':filter==='filmed'?'Nothing waiting to post. Mark a video Filmed and it moves here.':'Nothing left to film.'}</p>`}
  <div class="row add"><button class="quiet" data-a="update">Copy my progress</button></div>
- <p class="foot">The scripts are first drafts. Change any line so it sounds like you.${WEB?' Your ticks, notes, edits and results save on this device only. Add this page to your home screen and always open it from there, so your phone keeps them.':''}</p></div>`}
+ <p class="foot">Say these in your own words. Tap Edit to change any line that doesn’t sound like you.${WEB?' Your ticks, notes, edits and results save on this device only. Add this page to your home screen and always open it from there, so your phone keeps them.':''}</p></div>`}
 
 function video(v){
  const cs=v.src;
@@ -185,7 +185,7 @@ function video(v){
  <div class="in"><div class="st" role="group" aria-label="Status">${[['todo','To film'],['filmed','Filmed'],['posted','Posted']].map(([k,t])=>`<button data-s="${k}" aria-pressed="${v.status===k}">${t}</button>`).join('')}</div>
  </div><div class="jump" role="group" aria-label="Jump to"><div class="in">${[['shots','Shots'],['script','Script'],['caption','Caption'],['mynotes','Notes']].map(([k,t])=>`<button data-j="s-${k}">${t}</button>`).join('')}</div></div><div class="in">
  ${v.status==='posted'?`<div class="row" style="padding-top:20px"><a class="btn go" href="#r-${esc(v.id)}">${logged(v)?'Update results':'Log results'}</a></div>`:''}
- <div class="cols"><div class="b"><section id="s-script"><div class="hd"><h2>What to say</h2><button class="quiet" data-a="edit">Edit</button></div><div class="say">${paras(v).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section></div>
+ <div class="cols"><div class="b"><section id="s-script"><div class="hd"><h2>What to say</h2><div class="row"><button class="quiet" data-a="copyscript">Copy</button><button class="quiet" data-a="edit">Edit</button></div></div><div class="say">${paras(v).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section></div>
  <div class="a"><section id="s-shots"><h2>Shots to get</h2>${v.shots.length?`<ul class="shots">${v.shots.map((s,i)=>`<li><label><input type="checkbox" id="shot-${i}" data-i="${i}" ${v.done.includes(s)?'checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul>`:'<p class="why">No shots yet. Tap Edit to add some.</p>'}</section></div>
  <div class="c">${v.caption?`<section id="s-caption"><h2>Caption</h2><p class="cap">${esc(v.caption)}</p><button data-a="copy">Copy caption</button></section>`:''}
  <section id="s-mynotes"><h2><label for="notes">Your notes</label></h2><textarea id="notes" rows="3" placeholder="Best take, what to fix, what to try">${esc(v.notes)}</textarea></section>
@@ -252,6 +252,7 @@ app.addEventListener('click',async e=>{
  if(d.a==='reset'){if(b.dataset.ok){editing=null;save(v.id,{hook:undefined,type:undefined,script:undefined,shots:undefined,caption:undefined});render();scrollTo(0,0)}else{b.dataset.ok=1;b.textContent='Tap again to replace your version'}}
  if(d.a==='del'){if(b.dataset.ok){editing=null;if(pend[v.id]?.fresh)delete pend[v.id];else save(v.id,{gone:true});location.hash='list'}else{b.dataset.ok=1;b.textContent='Tap again to delete'}}
  if(d.a==='copy'){try{await navigator.clipboard.writeText(v.caption);b.textContent='Copied'}catch(x){const r=document.createRange();r.selectNodeContents(app.querySelector('.cap'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected. Now copy it.'}setTimeout(()=>b.textContent='Copy caption',2500)}
+ if(d.a==='copyscript')put(b,paras(v).join('\n\n'));
  if(d.a==='update')put(b,report());
  if(d.a==='learn')put(b,learn());
  if(d.a==='backup')put(b,JSON.stringify({film:1,data:Object.fromEntries(Object.keys(saved).map(k=>[k,clean({...saved[k],...sending[k],...pend[k]})]))}));

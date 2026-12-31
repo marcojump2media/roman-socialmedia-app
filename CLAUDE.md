@@ -18,8 +18,8 @@ Each video has:
 - `id`: lowercase letters, numbers and hyphens. **Never change or reuse an existing id.** Ticks and notes on people's phones are stored under it.
 - `type`: `sleep` (shift sleep), `lift` (strength), `sci` (hormones and studies) or `me` (just Roman).
 - `hook`: the opening line. Don't repeat it in `script`.
-- `script`: a list of short spoken paragraphs. Aim for 30 to 60 seconds in total.
-- `shots`: the shot list, 4 to 6 things he can film alone with a phone. Rewording a shot clears its tick.
+- `script`: a list of short spoken paragraphs. Aim for about a minute in total. A notebook video that answers a real question can run longer.
+- `shots`: the shot list, 4 to 6 things he can film alone with a phone. For anything with steps, a schedule or study numbers, use his notebook format: his face for the opening line, then a handwritten notebook page filmed from above while he points at it with a pen, then his face again. It suits him and needs no on-screen text. Rewording a shot clears its tick.
 - `caption`: the Instagram caption.
 - `why`: one line to Roman on why this video.
 - `src` (optional): `["name", "https://link"]` for the source of a claim.
@@ -39,9 +39,10 @@ Anyone can read them, including the commit history. Never add business plans, fo
 
 ## Roman's voice
 
-Knowledgeable, clearly masculine, dry humor, passionate, with some soul. Short spoken sentences. He respects the women he coaches and never says men "go through menopause too".
+Knowledgeable, clearly masculine, dry humor, passionate, with some soul. He respects the women he coaches and never says men "go through menopause too".
 
+- Full, connected spoken sentences, not a string of short punchy ones. He says things like "So, let me explain", "Now,", "But here's the part" and "I guess you could say". He laughs at himself, and he tells you what a study didn't show.
 - Plain words, the way he'd say it out loud to one person. Cut slogans, rhymes, neat paired lines ("X is sweet. Y is sweeter.") and jokes that need a second to work out.
-- He is a strength coach, not a sleep coach. Sleep and shift videos bring people in, so they end by inviting people to train with him, usually "Comment STRONG and I'll message you."
+- He is a strength coach, not a sleep coach. Most videos, and every sleep or shift one, end by inviting people to train with him, usually "Comment STRONG and I'll message you." A few end with "send this to" instead. One ask per video.
 - Health and study claims need a real source that you have opened. Add it as `src`. Say when a study is small or supervised.
 - Never invent client results, credentials or personal stories. Ask, or leave them out.
