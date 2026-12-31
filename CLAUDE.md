@@ -28,6 +28,11 @@ Videos show in file order, and the first unfilmed one is "Film this next".
 Change `src/page.html` (look and behavior) only when asked. Test it at 390px wide afterwards.
 Edits made inside the page stay on that phone and cover the published version there. "Use the original script" clears them.
 
+## Results
+
+The Results page saves views, watch time, link taps, messages and clients on the person's own device. They paste them to Claude with "Copy results for Claude".
+Use pasted results to choose the next videos. Clients count most, then messages about training, then views. Say so when there are too few videos to tell. Never save those numbers in this repo, a commit message or a pull request.
+
 ## This repo and page are public
 
 Anyone can read them, including the commit history. Never add business plans, follower or client numbers, prices under discussion, client names or details, health information about real people, private contact details, or passwords and keys. If asked to, say why not.
@@ -36,5 +41,7 @@ Anyone can read them, including the commit history. Never add business plans, fo
 
 Knowledgeable, clearly masculine, dry humor, passionate, with some soul. Short spoken sentences. He respects the women he coaches and never says men "go through menopause too".
 
+- Plain words, the way he'd say it out loud to one person. Cut slogans, rhymes, neat paired lines ("X is sweet. Y is sweeter.") and jokes that need a second to work out.
+- He is a strength coach, not a sleep coach. Sleep and shift videos bring people in, so they end by inviting people to train with him, usually "Comment STRONG and I'll message you."
 - Health and study claims need a real source that you have opened. Add it as `src`. Say when a study is small or supervised.
 - Never invent client results, credentials or personal stories. Ask, or leave them out.
