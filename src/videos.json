@@ -4,14 +4,14 @@
     "type": "sleep",
     "hook": "Night shift and hot flashes. Here’s how I’d set up your bedroom.",
     "script": [
-      "You’re trying to sleep at 9 a.m. The sun is up, the neighbor is mowing, and your body just turned the heat on. Great.",
-      "One. Cool the room. Sixty-five to sixty-eight degrees if you can.",
-      "Two. A fan, pointed at your face.",
-      "Three. Your own blanket. Sharing is sweet. Sleeping is sweeter.",
-      "Four. Blackout curtains. If you can see your hand, keep going.",
-      "Five. Water, a towel and a dry shirt next to the bed. A night sweat should cost you two minutes, not an hour.",
+      "You just got home from a night shift. It’s nine in the morning, the sun’s up, the neighbor’s mowing, and now you’re having a hot flash.",
+      "One. Cool the room down. Sixty-five to sixty-eight degrees if you can.",
+      "Two. Point a fan at your face.",
+      "Three. Make sure you have your favorite blanket. Just pick one you can kick off fast.",
+      "Four. Blackout curtains. If you can still see your hand, it’s not dark enough.",
+      "Five. Keep water, a towel and a dry shirt next to the bed. A night sweat should cost you two minutes, not an hour.",
       "None of this fixes menopause. It just stops your bedroom from making it worse.",
-      "Comment SHIFT and tell me your schedule."
+      "Once you’re sleeping better, let’s get you strong. That’s what I coach. Comment STRONG and I’ll message you about training around your shifts."
     ],
     "shots": [
       "You in a dark bedroom, opening line to camera",
@@ -21,8 +21,8 @@
       "Water, towel and shirt on the nightstand",
       "Back to camera for the last two lines"
     ],
-    "caption": "Sleeping at 9 a.m. is hard enough without a hot flash.\n\nSave this for your next run of nights. Comment SHIFT and tell me your schedule.",
-    "why": "Your night-shift sleep reels are your most watched. This one speaks to women dealing with hot flashes too.",
+    "caption": "Trying to sleep after a night shift is hard enough without a hot flash.\n\nSave this for your next run of nights. If you want help getting strong around your shifts, comment STRONG and I’ll message you.",
+    "why": "Your night-shift sleep reels are your most watched. This one points those viewers toward training with you.",
     "src": [
       "Cooling tips: University of Arizona",
       "https://apal.arizona.edu/sites/default/files/2026-08/APAL-Sleep-Strategies-for-Hot-Flashes-Night-Sweats-Perimenopause-Menopause.pdf"
@@ -137,7 +137,7 @@
       "Fourth day off. Lift again.",
       "That’s two real sessions a week. Every week. For years.",
       "Two you actually do beats five you feel guilty about.",
-      "What’s your rotation? Put it in the comments and I’ll tell you where I’d put the lifting."
+      "Want help fitting the lifting into your shifts? Comment STRONG and I’ll message you."
     ],
     "shots": [
       "Seven sticky notes or squares on a wall, opening line",
@@ -146,8 +146,8 @@
       "Two quick lifting clips for days 2 and 4",
       "To camera for “two you actually do”"
     ],
-    "caption": "3 on, 4 off:\nNights: work, eat, sleep\nOff day 1: walk\nOff day 2: lift\nOff day 3: easy\nOff day 4: lift\n\nTell me your rotation and I’ll tell you where I’d put it.",
-    "why": "People love to share their schedule. Answer every comment."
+    "caption": "3 on, 4 off:\nNights: work, eat, sleep\nOff day 1: walk\nOff day 2: lift\nOff day 3: easy\nOff day 4: lift\n\nWant help fitting it into your shifts? Comment STRONG and I’ll message you.",
+    "why": "It takes people who know you for sleep and shows them how you coach lifting. Answer every STRONG comment."
   },
   {
     "id": "five-pounds",
@@ -311,7 +311,7 @@
       "Protein keeps you full longer, and it’s what your muscle is made from. During menopause, that muscle is harder to hang on to, so feed it.",
       "Keep it small. A huge meal at 3 a.m. and then trying to sleep at 9 is its own punishment.",
       "And if you eat the honey bun, you eat the honey bun. Just don’t let it be a nightly relationship.",
-      "What’s in your bag tonight?"
+      "Food is half of it. Lifting is the other half. If you want help with that part, comment STRONG and I’ll message you."
     ],
     "shots": [
       "Stare down a vending machine or a honey bun",
@@ -319,8 +319,8 @@
       "Pack a small lunch bag",
       "Deadpan last line, honey bun in hand"
     ],
-    "caption": "3 a.m. bag:\nGreek yogurt\n2 boiled eggs\nJerky\nCottage cheese\n+ a piece of fruit\n\nWhat’s in yours tonight?",
-    "why": "A real problem every night-shift worker has, and an easy question to answer in the comments."
+    "caption": "3 a.m. bag:\nGreek yogurt\n2 boiled eggs\nJerky\nCottage cheese\n+ a piece of fruit\n\nWant help with the lifting part? Comment STRONG and I’ll message you.",
+    "why": "A real problem every night-shift worker has, and it leads into the training you coach."
   },
   {
     "id": "bone-density",
@@ -380,22 +380,23 @@
   {
     "id": "tell-me-your-shift",
     "type": "sleep",
-    "hook": "48/96, Kelly, or straight nights? Tell me your shift.",
+    "hook": "48/96, Kelly, or straight nights? I’ll fit your workouts around it.",
     "script": [
-      "Every sleep tip online is written for someone who gets home at five thirty and owns a candle.",
+      "Most workout plans are written for someone who gets home at five thirty.",
       "That’s not you.",
-      "So here’s the deal. Comment your schedule. When you work, when you get home, and what’s hardest right now.",
-      "I’ll pick one, and build the sleep and the lifting around it. In a video. For free.",
-      "If your schedule is truly evil, even better. I like a puzzle.",
-      "Go."
+      "So comment your schedule. When you work, when you get home, and how many days you can realistically train.",
+      "I’ll pick one and build the lifting around it. In a video. For free.",
+      "If your schedule is awful, even better. I like a puzzle.",
+      "And if you want me to coach you through it, comment STRONG and I’ll message you."
     ],
     "shots": [
       "To camera, walking toward it",
-      "Blow out a candle, no expression",
+      "Hold up a normal workout plan, then toss it",
       "Scroll through comments on your phone",
-      "Point down for the last word"
+      "Write a training week on a whiteboard",
+      "Back to camera for the last line"
     ],
-    "caption": "Drop your schedule:\n1. When you work\n2. When you get home\n3. What’s hardest right now\n\nI’ll build one of them into a video.",
-    "why": "Your 48/96 and Kelly schedule reels did well. The comments give you your next videos."
+    "caption": "Drop your schedule:\n1. When you work\n2. When you get home\n3. How many days you can train\n\nI’ll build one of them into a video. Want me to coach you through it? Comment STRONG.",
+    "why": "Your 48/96 and Kelly schedule reels did well. This one turns that interest into training."
   }
 ]

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Roman's film list</title>
-<meta name="claude:search" content="A phone-first filming planner for short fitness videos. Each video has an opening line, a full script, a shot checklist, a caption to copy and a teleprompter. The person marks videos filmed or posted, edits any script and adds ideas, and each filmed video loads a plate on a barbell. Navy, orange and pink with a gym photo. Also called a content planner, reel script list or shoot checklist.">
+<meta name="claude:search" content="A phone-first filming planner for short fitness videos. Each video has an opening line, a script, a shot checklist, a caption to copy and a teleprompter. The person marks videos filmed or posted, then logs views, watch time, link taps and clients on a results page that shows which topics work. Navy, orange and pink with a gym photo. Also called a content planner or shoot checklist.">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Film list"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,26 +21,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 #msg{background:var(--pink);padding:12px 18px;font-weight:500;text-align:center}
 /* top */
 .top{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.top .in{position:relative;min-height:350px;display:flex;flex-direction:column;padding-top:18px;padding-bottom:22px}
+.top .in{position:relative;min-height:250px;display:flex;flex-direction:column;padding-top:18px;padding-bottom:22px}
 .pic{position:absolute;right:0;top:0;height:100%;width:min(76%,560px);background:url(HERO) 42% 12%/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 48%);mask:linear-gradient(90deg,transparent,#000 48%)}
 .top::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--navy) 78%)}
 .top .in{z-index:1}
 .logo{width:46px;height:52px}
-.top h1{font-size:clamp(36px,9vw,54px);max-width:6.2em;margin-top:34px}
-.bar{margin-top:auto;padding-top:26px}
-.bell{display:flex;align-items:center;height:74px;position:relative}
-.bell::before{content:"";position:absolute;inset:50% 0 auto;height:8px;margin-top:-4px;border-radius:4px;background:linear-gradient(#f2f4f6,#97a3b0)}
-.side{flex:1;display:flex;gap:2px;align-items:center;position:relative}.side:first-child{flex-direction:row-reverse}
-.grip{flex:0 0 22%;height:14px;border-inline:6px solid #c3ccd6;position:relative}
-.pl{flex:0 1 13px;height:64px;border-radius:4px;border:1.5px dashed rgba(255,255,255,.4)}
-.pl.on{border:0;background:var(--c);box-shadow:inset -3px 0 rgba(0,0,0,.2),inset 2px 0 rgba(255,255,255,.3)}
-.bar p{font-weight:500;margin-top:8px}
+.top h1{font-size:clamp(36px,9vw,54px);max-width:6.2em;margin-top:24px}
+.top p{margin-top:auto;padding-top:40px;font-weight:500}
 /* next */
 .next{background:var(--orange)}
 .next .in{padding-block:26px 28px;display:grid;gap:14px}
 .next h2{font-size:clamp(28px,7.4vw,44px);max-width:18em}
 .next .btn{background:var(--navy);color:#fff;justify-self:start;padding-inline:26px}
 .meta{font-weight:500}
+/* menu */
+#nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--navy);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+#nav a,#nav button{min-height:48px;padding:6px;border-radius:10px;background:none;color:#fff;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#nav [aria-current]{background:var(--orange);color:var(--navy)}
+#nav :focus-visible{outline-color:#fff}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.jump{position:sticky;top:0;z-index:4;background:var(--warm);border-bottom:1px solid var(--line)}
+.jump .in{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:4px}
+.jump button{background:none;color:var(--navy);padding:6px 2px;min-height:44px;font-size:15px}
+.cols section{scroll-margin-top:68px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:40px}
+.pn a{color:var(--navy);text-decoration:none;font-weight:700;border-top:3px solid var(--c);padding-top:10px;min-height:48px;line-height:1.3}.pn a:last-child{text-align:right}
+.pn small{display:block;font-weight:500;color:var(--soft);font-size:14px}
+/* results */
+.rh{background:var(--navy);color:#fff}.rh .in{padding-block:24px 26px}.rh h1{font-size:clamp(32px,8vw,48px)}
+.sum{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 34px;margin-top:20px}.sum b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em}.sum span:first-child b{color:var(--orange)}
+.res>section{margin-top:30px}.res h2{font-size:22px;margin-bottom:12px}.res>p{max-width:40em}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--navy);text-decoration:none;font-weight:700;min-height:56px}
+.rows small{display:block;font-weight:500;color:var(--soft);font-size:14px}.rows em{flex:none;font-style:normal;background:var(--orange);border-radius:10px;padding:8px 14px}
+.tp{display:grid;gap:16px}.tp div{display:flex;justify-content:space-between;gap:12px;font-weight:700}.tp div span:last-child{font-weight:500}
+.tp small{font-weight:500}.tp i{display:block;height:14px;border-radius:4px;background:var(--c);margin-top:6px;min-width:4px}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px;align-items:end}
+details{margin-block:30px 40px}summary{font-weight:700;min-height:44px;cursor:pointer}details p{margin-bottom:10px;color:var(--soft)}
+input[type=date]{display:block;width:100%;margin-top:6px;border:2px solid var(--line);border-radius:12px;padding:11px;background:#fff;font-size:17px;font-weight:400;min-height:52px}
 /* list */
 .tabs{display:flex;gap:5px;margin-block:26px 16px;flex-wrap:wrap}
 .tabs button{min-height:44px;padding:8px 10px;font-size:15px;background:#ebe5da;color:var(--navy)}
@@ -50,7 +67,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .cards h3{font-size:22px}
 .cards div{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500}
 .empty{padding:24px 0;color:var(--soft)}
-.add{margin-block:18px 32px}
+.add{margin-block:22px 24px}
 .foot{padding-block:0 40px;color:var(--soft);font-size:14px}
 /* video */
 .vh{background:var(--c);color:var(--t)}
@@ -76,7 +93,7 @@ label.f{display:block;font-weight:700;margin-bottom:18px}label.f small{font-weig
 input[type=text],textarea,select{display:block;width:100%;margin-top:6px;border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:17px;font-weight:400;line-height:1.5}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 form{padding-block:24px 56px;max-width:720px}
-@media(min-width:760px){.cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr}.b{grid-area:1/1/3/2}.a{grid-area:1/2}.c{grid-area:2/2}.top .in{min-height:400px}section+section{margin-top:36px}}
+@media(min-width:760px){#nav{position:sticky;inset:0 0 auto;padding:6px max(18px,calc(50% - 522px));grid-template-columns:repeat(3,150px)}body{padding-bottom:0}.jump{display:none}.cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr}.b{grid-area:1/1/3/2}.a{grid-area:1/2}.c{grid-area:2/2}.top .in{min-height:300px}section+section{margin-top:36px}}
 /* prompter */
 #pr{position:fixed;inset:0;background:#050d18;color:#fff;z-index:9;display:flex;flex-direction:column}
 #prs{flex:1;overflow-y:auto;padding:0 20px;overscroll-behavior:contain;scrollbar-width:none}
@@ -91,6 +108,7 @@ form{padding-block:24px 56px;max-width:720px}
 .ctl p{font-size:14px;text-align:center;color:#c9d4e0}
 </style></head><body>
 <div id="msg" role="status" hidden></div>
+<nav id="nav" aria-label="Menu"><a href="#list" id="nl">Videos</a><a href="#results" id="nr">Results</a><button id="na">Add idea</button></nav>
 <main id="app"></main>
 <div id="pr" role="dialog" aria-label="Teleprompter" hidden>
 <div id="prs"><div id="prt"></div></div><div id="cd" hidden></div>
@@ -141,7 +159,7 @@ async function connect(){
   const m={};s.docs.forEach(d=>m[d.id]={...d.data()});saved=m;
   if(!s.metadata.fromCache){clearTimeout(slow);if(!ready)say('');ready=true;Object.keys(pend).forEach(flush)}
   soft()},()=>{clearTimeout(slow);local('Lost the shared copy. Changes are saving on this phone only. Reopen the page to reconnect.')})}
-const soft=()=>{if(!editing&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)||document.activeElement?.type==='checkbox')render()};
+const soft=()=>{if(!editing&&!$('rf')&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)||document.activeElement?.type==='checkbox')render()};
 
 const LOGO='<svg class="logo" viewBox="138 88 386 438" role="img" aria-label="LeSage Performance"><path fill="#fff" fill-rule="evenodd" d="M140 163 218 90V364H268V211H444A78 78 0 0 1 444 368H346V446L268 524V429H140ZM346 274V302H440A14 14 0 0 0 440 274Z"/><path fill="#EF9F27" d="M351 374H417L351 440Z"/></svg>';
 const col=t=>`--c:${T[t][1]};--t:${T[t][2]}`;
@@ -149,17 +167,15 @@ const cur=()=>{const h=location.hash.slice(1);if(!h.startsWith('v-'))return null
 
 function home(){
  const a=all(),made=a.filter(v=>v.status!=='todo'),nx=a.find(v=>v.status==='todo');
- const pl=a.map((_,i)=>{const v=made[i];return `<i class="pl${v?' on':''}"${v?` style="${col(v.type)}"`:''}></i>`}).join('');
  const F={todo:'To film',filmed:'Filmed',posted:'Posted',all:'All'},n=k=>k==='all'?a.length:a.filter(v=>v.status===k).length;
  const list=a.filter(v=>filter==='all'||v.status===filter);
  return `<header class="top"><div class="pic"></div><div class="in">${LOGO}<h1>Roman’s film list</h1>
- <div class="bar"><div class="bell" aria-hidden="true"><div class="side">${pl}</div><div class="grip"></div><div class="side">${pl}</div></div>
- <p>${made.length} of ${a.length} filmed. Every video loads a plate.</p></div></div></header>
+ <p>${made.length} of ${a.length} filmed, ${a.filter(v=>v.status==='posted').length} posted</p></div></header>
  <div class="next"><div class="in">${nx?`<p class="meta">Film this next</p><h2>${esc(nx.hook)}</h2><a class="btn" href="#v-${esc(nx.id)}">Open the script</a>`:`<h2>Everything’s filmed. Add the next idea.</h2><button data-a="add" style="justify-self:start">Add an idea</button>`}</div></div>
  <div class="in"><div class="tabs">${Object.keys(F).map(k=>`<button data-f="${k}" aria-pressed="${k===filter}">${F[k]} ${n(k)}</button>`).join('')}</div>
  ${list.length?`<ul class="cards">${list.map(v=>`<li><a href="#v-${esc(v.id)}" style="${col(v.type)}"><h3>${esc(v.hook||'Untitled idea')}</h3><div><span>${T[v.type][0]}</span><span>${filter==='all'&&v.status!=='todo'?F[v.status]:v.done.length?v.done.length+' of '+v.shots.length+' shots':v.shots.length+' shots'}</span></div></a></li>`).join('')}</ul>`:`<p class="empty">${filter==='posted'?'Nothing posted yet. Mark a video Posted and it moves here.':filter==='filmed'?'Nothing waiting to post. Mark a video Filmed and it moves here.':'Nothing left to film.'}</p>`}
- <div class="row add"><button class="quiet" data-a="add">Add an idea</button><button class="quiet" data-a="update">Copy my progress</button></div>
- <p class="foot">The scripts are first drafts. Change any line so it sounds like you.${WEB?' Your ticks, notes and edits save on this device.':''}</p></div>`}
+ <div class="row add"><button class="quiet" data-a="update">Copy my progress</button></div>
+ <p class="foot">The scripts are first drafts. Change any line so it sounds like you.${WEB?' Your ticks, notes, edits and results save on this device only. Add this page to your home screen and always open it from there, so your phone keeps them.':''}</p></div>`}
 
 function video(v){
  const cs=v.src;
@@ -167,11 +183,46 @@ function video(v){
  <p class="meta">${[T[v.type][0],v.shots.length+' shots',secs(v.hook+' '+v.script)].filter(Boolean).join(' · ')}</p>
  <button class="go" data-a="prompt">Start teleprompter</button></div></header>
  <div class="in"><div class="st" role="group" aria-label="Status">${[['todo','To film'],['filmed','Filmed'],['posted','Posted']].map(([k,t])=>`<button data-s="${k}" aria-pressed="${v.status===k}">${t}</button>`).join('')}</div>
- <div class="cols"><div class="b"><section><div class="hd"><h2>What to say</h2><button class="quiet" data-a="edit">Edit</button></div><div class="say">${paras(v).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section></div>
- <div class="a"><section><h2>Shots to get</h2>${v.shots.length?`<ul class="shots">${v.shots.map((s,i)=>`<li><label><input type="checkbox" id="shot-${i}" data-i="${i}" ${v.done.includes(s)?'checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul>`:'<p class="why">No shots yet. Tap Edit to add some.</p>'}</section></div>
- <div class="c">${v.caption?`<section><h2>Caption</h2><p class="cap">${esc(v.caption)}</p><button data-a="copy">Copy caption</button></section>`:''}
- <section><h2><label for="notes">Your notes</label></h2><textarea id="notes" rows="3" placeholder="Best take, what to fix, what to try">${esc(v.notes)}</textarea></section>
- ${v.why?`<section class="why"><h2 style="color:var(--navy)">Why this one</h2><p>${esc(v.why)}</p>${cs?`<p><a href="${esc(cs[1])}">${esc(cs[0])}</a></p>`:''}</section>`:''}</div></div></div>`}
+ </div><div class="jump" role="group" aria-label="Jump to"><div class="in">${[['shots','Shots'],['script','Script'],['caption','Caption'],['mynotes','Notes']].map(([k,t])=>`<button data-j="s-${k}">${t}</button>`).join('')}</div></div><div class="in">
+ ${v.status==='posted'?`<div class="row" style="padding-top:20px"><a class="btn go" href="#r-${esc(v.id)}">${logged(v)?'Update results':'Log results'}</a></div>`:''}
+ <div class="cols"><div class="b"><section id="s-script"><div class="hd"><h2>What to say</h2><button class="quiet" data-a="edit">Edit</button></div><div class="say">${paras(v).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section></div>
+ <div class="a"><section id="s-shots"><h2>Shots to get</h2>${v.shots.length?`<ul class="shots">${v.shots.map((s,i)=>`<li><label><input type="checkbox" id="shot-${i}" data-i="${i}" ${v.done.includes(s)?'checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul>`:'<p class="why">No shots yet. Tap Edit to add some.</p>'}</section></div>
+ <div class="c">${v.caption?`<section id="s-caption"><h2>Caption</h2><p class="cap">${esc(v.caption)}</p><button data-a="copy">Copy caption</button></section>`:''}
+ <section id="s-mynotes"><h2><label for="notes">Your notes</label></h2><textarea id="notes" rows="3" placeholder="Best take, what to fix, what to try">${esc(v.notes)}</textarea></section>
+ ${v.why?`<section class="why"><h2 style="color:var(--navy)">Why this one</h2><p>${esc(v.why)}</p>${cs?`<p><a href="${esc(cs[1])}">${esc(cs[0])}</a></p>`:''}</section>`:''}</div></div>${near(v)}</div>`}
+
+const near=v=>{const a=all(),i=a.findIndex(x=>x.id===v.id),p=a[i-1],n=a[i+1],L=(x,t)=>x?`<a href="#v-${esc(x.id)}" style="${col(x.type)}"><small>${t}</small>${esc(x.hook||'Untitled idea')}</a>`:'<span></span>';return `<nav class="pn" aria-label="More videos">${L(p,'Previous')}${L(n,'Next')}</nav>`};
+
+/* results: numbers stay in this device's storage, never in the repo */
+const NUM=[['views','Views'],['watch','Average watch time (seconds)'],['taps','Link taps'],['msgs','Messages about training'],['clients','New clients']];
+const res=v=>v.res&&typeof v.res==='object'?v.res:{},has=x=>typeof x==='number'&&isFinite(x),logged=v=>NUM.some(([k])=>has(res(v)[k]));
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toJSON().slice(0,10)};
+const age=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?Math.round((new Date(today()+'T00:00')-new Date(d+'T00:00'))/864e5):null;
+const num=s=>{s=String(s).trim().toLowerCase().replace(/,/g,'');if(!s)return undefined;let m=s.match(/^(\d+):(\d\d)$/);if(m)return m[1]*60+ +m[2];m=s.match(/^(\d*\.?\d+)\s*([km]?)$/);return m?Math.round(m[1]*({k:1e3,m:1e6}[m[2]]||1)*10)/10:NaN};
+const fmt=n=>n.toLocaleString('en-US'),plural=(n,w)=>fmt(n)+' '+w+(n===1?'':'s');
+const sum=(a,k)=>a.reduce((t,v)=>t+(has(res(v)[k])?res(v)[k]:0),0);
+const mid=a=>{a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2};
+const line=v=>{const x=res(v);return[has(x.clients)&&plural(x.clients,'client'),has(x.msgs)&&plural(x.msgs,'message'),has(x.views)&&plural(x.views,'view'),has(x.taps)&&plural(x.taps,'link tap'),has(x.watch)&&x.watch+' sec watched'].filter(Boolean).join(' · ')};
+const best=()=>all().filter(logged).sort((a,b)=>['clients','msgs','taps','views'].reduce((o,k)=>o||(res(b)[k]||0)-(res(a)[k]||0),0));
+const topics=L=>Object.keys(T).map(t=>{const a=L.filter(v=>v.type===t),w=a.filter(v=>has(res(v).views)).map(v=>res(v).views);return{t,n:a.length,views:w.length?Math.round(mid(w)):null,msgs:sum(a,'msgs'),clients:sum(a,'clients')}}).filter(x=>x.n).sort((a,b)=>b.clients-a.clients||b.msgs-a.msgs||b.views-a.views);
+function results(){
+ const P=all().filter(v=>v.status==='posted'),L=best(),W=P.filter(v=>!logged(v)),G=topics(L),mx=Math.max(1,...G.map(g=>g.views||0));
+ return `<header class="rh"><div class="in"><h1>Results</h1><div class="sum"><span><b>${fmt(sum(L,'clients'))}</b>new client${sum(L,'clients')===1?'':'s'}</span><span><b>${fmt(sum(L,'msgs'))}</b>message${sum(L,'msgs')===1?'':'s'}</span><span><b>${fmt(sum(L,'views'))}</b>views</span></div></div></header>
+ <div class="in res">${W.length?`<section><h2>Waiting for numbers</h2><ul class="rows">${W.map(v=>{const n=age(res(v).posted);return `<li><a href="#r-${esc(v.id)}"><span>${esc(v.hook)}<small>${n===null?'Posted':n<=0?'Posted today':'Posted '+plural(n,'day')+' ago'}${n!==null&&n<7?'. Log it on day 7':''}</small></span><em>Log</em></a></li>`}).join('')}</ul></section>`:''}
+ ${L.length?`<section><h2>What’s working</h2>${L.length<3?`<p>Log ${plural(3-L.length,'more video')} to compare topics.</p>`:`<div class="tp">${G.map(g=>`<div style="display:block;${col(g.t)}"><div><span>${T[g.t][0]}</span><span>${plural(g.clients,'client')}, ${plural(g.msgs,'message')}</span></div><i style="width:${(g.views||0)/mx*100}%"></i><small class="why">${g.views===null?'No views logged':'Typical video: '+plural(g.views,'view')}, from ${plural(g.n,'video')}</small></div>`).join('')}</div>`}</section>
+ <section><h2>Every video, best first</h2><ul class="rows">${L.map(v=>`<li><a href="#r-${esc(v.id)}"><span>${esc(v.hook)}<small>${esc(line(v))}</small></span></a></li>`).join('')}</ul></section>
+ <section><h2>Plan the next videos</h2><p style="margin-bottom:14px">Copy your results and paste them to Claude. It will suggest the next shot lists from what brought in clients.</p><button class="go" data-a="learn">Copy results for Claude</button></section>`
+ :W.length?'':'<section><h2>No results yet</h2><p>Mark a video Posted, then come back 7 days later and log its numbers. You’ll see which topics bring in clients.</p></section>'}
+ <details><summary>Back up or move to another phone</summary><p>Your results are saved on this device only. Copy a backup and keep it somewhere private.</p><div class="row"><button class="quiet" data-a="backup">Copy backup</button></div><label class="f" style="margin-top:18px">Restore a backup<textarea id="bk" rows="3" placeholder="Paste a backup here"></textarea></label><button class="quiet" data-a="restore">Restore</button><p id="bkm" role="status"></p></details></div>`}
+function rform(v){const x=res(v),val=k=>has(x[k])?x[k]:'';
+ return `<header class="vh" style="${col(v.type)}"><div class="in"><a class="back" href="#results">‹ Results</a><h1>${esc(v.hook)}</h1></div></header>
+ <form class="in" id="rf"><p style="margin-bottom:20px">Open the reel in Instagram and tap View insights. Log it 7 days after posting so every video is compared fairly. Leave blank anything you can’t see.</p>
+ <label class="f">Date posted<input type="date" id="r-posted" max="${today()}" value="${esc(x.posted||today())}"></label>
+ <div class="two">${NUM.map(([k,t])=>`<label class="f">${t}<input type="text" inputmode="${k==='views'||k==='watch'?'text':'numeric'}" autocomplete="off" id="r-${k}" value="${val(k)}"></label>`).join('')}</div>
+ <p class="why" style="margin-bottom:18px">For messages and clients, ask each new person which video they saw. Don’t type anyone’s name.</p>
+ <p id="re" role="alert" style="color:var(--red);font-weight:700"></p>
+ <div class="row"><button class="go">Save results</button></div></form>`}
+const learn=()=>{const L=best();return['Here are the results from my film list. Clients matter most, then messages about training, then views.','',...L.map(v=>'- "'+v.hook+'" ('+T[v.type][0]+(res(v).posted?', posted '+res(v).posted:'')+(has(res(v).day)?', logged day '+res(v).day:'')+'): '+line(v)),'','Tell me what is working and what is not. Say so if there are too few videos to know. Then suggest my next 5 videos with shot lists, and end each one by inviting people to train with me.','Keep these numbers private. Do not put them in the public repo or on the page.'].join('\n')};
 
 function form(v,d){return `<header class="vh" style="${col(v.type)}"><div class="in"><h1>${v.hook?'Edit this video':'New idea'}</h1></div></header>
  <form class="in" id="ed"><label class="f">Opening line<textarea id="e-hook" rows="2">${esc(d.hook)}</textarea></label>
@@ -181,7 +232,9 @@ function form(v,d){return `<header class="vh" style="${col(v.type)}"><div class=
  <label class="f">Caption<textarea id="e-caption" rows="5">${esc(d.caption)}</textarea></label>
  <div class="row"><button class="go">Save</button><button type="button" class="quiet" data-a="cancel">Cancel</button>${base[v.id]?'<button type="button" class="quiet" data-a="reset">Use the original script</button>':'<button type="button" class="quiet" data-a="del">Delete idea</button>'}</div></form>`}
 
-function render(){const v=cur();app.innerHTML=v?(editing===v.id?form(v,draft):video(v)):home();document.title=v&&v.hook?v.hook:'Roman’s film list'}
+const rcur=()=>{const h=location.hash.slice(1);return h.startsWith('r-')?all().find(v=>v.id===h.slice(2)):null};
+function render(){const v=cur(),q=rcur(),R=location.hash==='#results';app.innerHTML=v?(editing===v.id?form(v,draft):video(v)):q?rform(q):R?results():home();document.title=v&&v.hook?v.hook:q||R?'Results':'Roman’s film list';
+ for(const[i,on]of[['nl',!q&&!R],['nr',q||R]])on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current')}
 const readForm=()=>({hook:$('e-hook').value,type:$('e-type').value,script:$('e-script').value,shots:$('e-shots').value,caption:$('e-caption').value});
 const openEdit=v=>{editing=v.id;draft={hook:v.hook,type:v.type,script:v.script,shots:v.shots.join('\n'),caption:v.caption};render();scrollTo(0,0)};
 let nt,armed=0;
@@ -191,26 +244,40 @@ app.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b){const a=e.target.closest('.cards a,.next a');if(a)homeY=scrollY;return}
  const v=cur(),d=b.dataset;
  if(d.f){filter=d.f;render();return}
- if(d.s){notes();save(v.id,{status:d.s});render();return}
- if(d.a==='add'){homeY=scrollY;const id='idea-'+Date.now().toString(36);pend[id]={hook:'',made:Date.now(),fresh:1};location.hash='v-'+id;openEdit(get(id))}
+ if(d.s){notes();const y=scrollY;save(v.id,{status:d.s,...(d.s==='posted'&&!res(v).posted?{res:{...res(v),posted:today()}}:{})});render();scrollTo(0,y);return}
+ if(d.j){$(d.j)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ if(d.a==='add')add();
  if(d.a==='edit'){notes();openEdit(v)}
  if(d.a==='cancel'){editing=null;if(pend[v.id]?.fresh&&!v.hook){delete pend[v.id];location.hash='list'}else render()}
  if(d.a==='reset'){if(b.dataset.ok){editing=null;save(v.id,{hook:undefined,type:undefined,script:undefined,shots:undefined,caption:undefined});render();scrollTo(0,0)}else{b.dataset.ok=1;b.textContent='Tap again to replace your version'}}
  if(d.a==='del'){if(b.dataset.ok){editing=null;if(pend[v.id]?.fresh)delete pend[v.id];else save(v.id,{gone:true});location.hash='list'}else{b.dataset.ok=1;b.textContent='Tap again to delete'}}
  if(d.a==='copy'){try{await navigator.clipboard.writeText(v.caption);b.textContent='Copied'}catch(x){const r=document.createRange();r.selectNodeContents(app.querySelector('.cap'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected. Now copy it.'}setTimeout(()=>b.textContent='Copy caption',2500)}
- if(d.a==='update'){const t=report();try{await navigator.clipboard.writeText(t);b.textContent='Copied. Paste it in a text.'}catch(x){b.insertAdjacentHTML('afterend',`<textarea id="rep" rows="8" readonly>${esc(t)}</textarea>`);$('rep').select();b.textContent='Select and copy this'}setTimeout(()=>{if(b.isConnected)b.textContent='Copy my progress'},3500)}
+ if(d.a==='update')put(b,report());
+ if(d.a==='learn')put(b,learn());
+ if(d.a==='backup')put(b,JSON.stringify({film:1,data:Object.fromEntries(Object.keys(saved).map(k=>[k,clean({...saved[k],...sending[k],...pend[k]})]))}));
+ if(d.a==='restore'){let o;try{o=JSON.parse($('bk').value)}catch(x){}
+  const ok=o&&o.film===1&&o.data&&typeof o.data==='object',E=ok?Object.entries(o.data).filter(([k,x])=>/^[a-z0-9-]+$/.test(k)&&x&&typeof x==='object'&&!Array.isArray(x)):[];
+  if(!E.length){$('bkm').textContent='That isn’t a full backup. Copy it again and paste all of it.';return}
+  if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to replace what’s here';return}
+  E.forEach(([k,x])=>save(k,x));render();$('bkm').textContent='Restored '+plural(E.length,'video')+'.';$('bkm').closest('details').open=true}
  if(d.a==='prompt')prompter(v)});
+const put=async(b,t)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(x){$('rep')?.remove();b.insertAdjacentHTML('afterend',`<textarea id="rep" rows="8" readonly>${esc(t)}</textarea>`);$('rep').select();b.textContent='Select and copy this'}setTimeout(()=>{if(b.isConnected)b.textContent=o},3000)};
+function add(){notes();homeY=scrollY;const id='idea-'+Date.now().toString(36);pend[id]={hook:'',made:Date.now(),fresh:1};location.hash='v-'+id;openEdit(get(id))}
+$('na').onclick=()=>{if(!$('pr').hidden||editing&&pend[editing]?.fresh)return;add()};
 const report=()=>{const a=all(),n={todo:'To film',filmed:'Filmed',posted:'Posted'},L=['Film list update'];
  for(const k of['posted','filmed'])L.push('',n[k]+':',...(a.filter(v=>v.status===k).map(v=>'- '+v.hook).concat([]).length?a.filter(v=>v.status===k).map(v=>'- '+v.hook):['- none yet']));
  for(const v of a){const o=base[v.id],x=[];if(v.notes)x.push('Notes: '+v.notes);if(!o||o.hook!==v.hook||o.script!==v.script)x.push((o?'Script I changed:':'New idea:')+'\n'+[v.hook,v.script].filter(Boolean).join('\n\n'));if(v.status==='todo'&&v.done.length)x.push(v.done.length+' of '+v.shots.length+' shots done');if(x.length)L.push('',v.hook,...x)}
  return L.join('\n')};
 app.addEventListener('change',e=>{const v=cur();if(e.target.dataset.i!==undefined&&v){const s=v.shots[+e.target.dataset.i];save(v.id,{done:e.target.checked?[...new Set([...v.done,s])]:v.done.filter(x=>x!==s)})}else if(e.target.id==='notes')notes()});
 app.addEventListener('input',e=>{if(e.target.id==='notes'){clearTimeout(nt);nt=setTimeout(notes,900)}else if(editing&&$('ed'))draft=readForm()});
-app.addEventListener('submit',e=>{e.preventDefault();const v=cur(),d=readForm();
+app.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='rf'){const q=rcur(),x={posted:$('r-posted').value||undefined};for(const[k,t]of NUM){const n=num($('r-'+k).value);if(Number.isNaN(n)){$('re').textContent=t+' needs a number, like 1250 or 12.4K.';$('r-'+k).focus();return}x[k]=n}
+  const n=age(x.posted);if(n!==null)x.day=n;save(q.id,{res:clean(x),status:'posted'});location.hash='results';return}
+ const v=cur(),d=readForm();
  if(!d.hook.trim()){$('e-hook').focus();return}
  const shots=[...new Set(d.shots.split('\n').map(s=>s.trim()).filter(Boolean))];editing=null;
  const n={hook:d.hook.trim(),type:d.type,script:d.script.trim(),shots,done:v.done.filter(x=>shots.includes(x)),caption:d.caption.trim(),fresh:0};for(const k in n)if(JSON.stringify(n[k])===JSON.stringify(v[k]))delete n[k];save(v.id,n);render();scrollTo(0,0)});
-addEventListener('hashchange',()=>{if(!$('pr').hidden)close();const v=cur();if(!v||editing!==v.id)editing=null;render();scrollTo(0,v?0:homeY)});
+addEventListener('hashchange',()=>{if(!$('pr').hidden)close();const v=cur();if(!v||editing!==v.id)editing=null;render();scrollTo(0,/^#(v-|r-|results)/.test(location.hash)?0:homeY)});
 
 /* teleprompter */
 let raf=0,last=0,pos=0,run=false,cdt,lock=null,P={size:Math.min(64,Math.max(34,innerWidth*.095)),speed:45,flip:false,...ls('prompter')};

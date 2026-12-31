@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Roman's film list</title>
-<meta name="claude:search" content="A phone-first filming planner for short fitness videos. Each video has an opening line, a full script, a shot checklist, a caption to copy and a teleprompter. The person marks videos filmed or posted, edits any script and adds ideas, and each filmed video loads a plate on a barbell. Navy, orange and pink with a gym photo. Also called a content planner, reel script list or shoot checklist.">
+<meta name="claude:search" content="A phone-first filming planner for short fitness videos. Each video has an opening line, a script, a shot checklist, a caption to copy and a teleprompter. The person marks videos filmed or posted, then logs views, watch time, link taps and clients on a results page that shows which topics work. Navy, orange and pink with a gym photo. Also called a content planner or shoot checklist.">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Film list"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,26 +21,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 #msg{background:var(--pink);padding:12px 18px;font-weight:500;text-align:center}
 /* top */
 .top{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.top .in{position:relative;min-height:350px;display:flex;flex-direction:column;padding-top:18px;padding-bottom:22px}
+.top .in{position:relative;min-height:250px;display:flex;flex-direction:column;padding-top:18px;padding-bottom:22px}
 .pic{position:absolute;right:0;top:0;height:100%;width:min(76%,560px);background:url(data:image/webp;base64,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) 42% 12%/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 48%);mask:linear-gradient(90deg,transparent,#000 48%)}
 .top::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--navy) 78%)}
 .top .in{z-index:1}
 .logo{width:46px;height:52px}
-.top h1{font-size:clamp(36px,9vw,54px);max-width:6.2em;margin-top:34px}
-.bar{margin-top:auto;padding-top:26px}
-.bell{display:flex;align-items:center;height:74px;position:relative}
-.bell::before{content:"";position:absolute;inset:50% 0 auto;height:8px;margin-top:-4px;border-radius:4px;background:linear-gradient(#f2f4f6,#97a3b0)}
-.side{flex:1;display:flex;gap:2px;align-items:center;position:relative}.side:first-child{flex-direction:row-reverse}
-.grip{flex:0 0 22%;height:14px;border-inline:6px solid #c3ccd6;position:relative}
-.pl{flex:0 1 13px;height:64px;border-radius:4px;border:1.5px dashed rgba(255,255,255,.4)}
-.pl.on{border:0;background:var(--c);box-shadow:inset -3px 0 rgba(0,0,0,.2),inset 2px 0 rgba(255,255,255,.3)}
-.bar p{font-weight:500;margin-top:8px}
+.top h1{font-size:clamp(36px,9vw,54px);max-width:6.2em;margin-top:24px}
+.top p{margin-top:auto;padding-top:40px;font-weight:500}
 /* next */
 .next{background:var(--orange)}
 .next .in{padding-block:26px 28px;display:grid;gap:14px}
 .next h2{font-size:clamp(28px,7.4vw,44px);max-width:18em}
 .next .btn{background:var(--navy);color:#fff;justify-self:start;padding-inline:26px}
 .meta{font-weight:500}
+/* menu */
+#nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--navy);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+#nav a,#nav button{min-height:48px;padding:6px;border-radius:10px;background:none;color:#fff;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#nav [aria-current]{background:var(--orange);color:var(--navy)}
+#nav :focus-visible{outline-color:#fff}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.jump{position:sticky;top:0;z-index:4;background:var(--warm);border-bottom:1px solid var(--line)}
+.jump .in{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:4px}
+.jump button{background:none;color:var(--navy);padding:6px 2px;min-height:44px;font-size:15px}
+.cols section{scroll-margin-top:68px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:40px}
+.pn a{color:var(--navy);text-decoration:none;font-weight:700;border-top:3px solid var(--c);padding-top:10px;min-height:48px;line-height:1.3}.pn a:last-child{text-align:right}
+.pn small{display:block;font-weight:500;color:var(--soft);font-size:14px}
+/* results */
+.rh{background:var(--navy);color:#fff}.rh .in{padding-block:24px 26px}.rh h1{font-size:clamp(32px,8vw,48px)}
+.sum{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 34px;margin-top:20px}.sum b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em}.sum span:first-child b{color:var(--orange)}
+.res>section{margin-top:30px}.res h2{font-size:22px;margin-bottom:12px}.res>p{max-width:40em}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--navy);text-decoration:none;font-weight:700;min-height:56px}
+.rows small{display:block;font-weight:500;color:var(--soft);font-size:14px}.rows em{flex:none;font-style:normal;background:var(--orange);border-radius:10px;padding:8px 14px}
+.tp{display:grid;gap:16px}.tp div{display:flex;justify-content:space-between;gap:12px;font-weight:700}.tp div span:last-child{font-weight:500}
+.tp small{font-weight:500}.tp i{display:block;height:14px;border-radius:4px;background:var(--c);margin-top:6px;min-width:4px}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px;align-items:end}
+details{margin-block:30px 40px}summary{font-weight:700;min-height:44px;cursor:pointer}details p{margin-bottom:10px;color:var(--soft)}
+input[type=date]{display:block;width:100%;margin-top:6px;border:2px solid var(--line);border-radius:12px;padding:11px;background:#fff;font-size:17px;font-weight:400;min-height:52px}
 /* list */
 .tabs{display:flex;gap:5px;margin-block:26px 16px;flex-wrap:wrap}
 .tabs button{min-height:44px;padding:8px 10px;font-size:15px;background:#ebe5da;color:var(--navy)}
@@ -50,7 +67,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .cards h3{font-size:22px}
 .cards div{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500}
 .empty{padding:24px 0;color:var(--soft)}
-.add{margin-block:18px 32px}
+.add{margin-block:22px 24px}
 .foot{padding-block:0 40px;color:var(--soft);font-size:14px}
 /* video */
 .vh{background:var(--c);color:var(--t)}
@@ -76,7 +93,7 @@ label.f{display:block;font-weight:700;margin-bottom:18px}label.f small{font-weig
 input[type=text],textarea,select{display:block;width:100%;margin-top:6px;border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:17px;font-weight:400;line-height:1.5}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 form{padding-block:24px 56px;max-width:720px}
-@media(min-width:760px){.cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr}.b{grid-area:1/1/3/2}.a{grid-area:1/2}.c{grid-area:2/2}.top .in{min-height:400px}section+section{margin-top:36px}}
+@media(min-width:760px){#nav{position:sticky;inset:0 0 auto;padding:6px max(18px,calc(50% - 522px));grid-template-columns:repeat(3,150px)}body{padding-bottom:0}.jump{display:none}.cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr}.b{grid-area:1/1/3/2}.a{grid-area:1/2}.c{grid-area:2/2}.top .in{min-height:300px}section+section{margin-top:36px}}
 /* prompter */
 #pr{position:fixed;inset:0;background:#050d18;color:#fff;z-index:9;display:flex;flex-direction:column}
 #prs{flex:1;overflow-y:auto;padding:0 20px;overscroll-behavior:contain;scrollbar-width:none}
@@ -91,6 +108,7 @@ form{padding-block:24px 56px;max-width:720px}
 .ctl p{font-size:14px;text-align:center;color:#c9d4e0}
 </style></head><body>
 <div id="msg" role="status" hidden></div>
+<nav id="nav" aria-label="Menu"><a href="#list" id="nl">Videos</a><a href="#results" id="nr">Results</a><button id="na">Add idea</button></nav>
 <main id="app"></main>
 <div id="pr" role="dialog" aria-label="Teleprompter" hidden>
 <div id="prs"><div id="prt"></div></div><div id="cd" hidden></div>
@@ -106,7 +124,7 @@ const BASE=[
   "id": "cool-bedroom",
   "type": "sleep",
   "hook": "Night shift and hot flashes. Here’s how I’d set up your bedroom.",
-  "script": "You’re trying to sleep at 9 a.m. The sun is up, the neighbor is mowing, and your body just turned the heat on. Great.\n\nOne. Cool the room. Sixty-five to sixty-eight degrees if you can.\n\nTwo. A fan, pointed at your face.\n\nThree. Your own blanket. Sharing is sweet. Sleeping is sweeter.\n\nFour. Blackout curtains. If you can see your hand, keep going.\n\nFive. Water, a towel and a dry shirt next to the bed. A night sweat should cost you two minutes, not an hour.\n\nNone of this fixes menopause. It just stops your bedroom from making it worse.\n\nComment SHIFT and tell me your schedule.",
+  "script": "You just got home from a night shift. It’s nine in the morning, the sun’s up, the neighbor’s mowing, and now you’re having a hot flash.\n\nOne. Cool the room down. Sixty-five to sixty-eight degrees if you can.\n\nTwo. Point a fan at your face.\n\nThree. Make sure you have your favorite blanket. Just pick one you can kick off fast.\n\nFour. Blackout curtains. If you can still see your hand, it’s not dark enough.\n\nFive. Keep water, a towel and a dry shirt next to the bed. A night sweat should cost you two minutes, not an hour.\n\nNone of this fixes menopause. It just stops your bedroom from making it worse.\n\nOnce you’re sleeping better, let’s get you strong. That’s what I coach. Comment STRONG and I’ll message you about training around your shifts.",
   "shots": [
    "You in a dark bedroom, opening line to camera",
    "Hand turning the thermostat down",
@@ -115,8 +133,8 @@ const BASE=[
    "Water, towel and shirt on the nightstand",
    "Back to camera for the last two lines"
   ],
-  "caption": "Sleeping at 9 a.m. is hard enough without a hot flash.\n\nSave this for your next run of nights. Comment SHIFT and tell me your schedule.",
-  "why": "Your night-shift sleep reels are your most watched. This one speaks to women dealing with hot flashes too.",
+  "caption": "Trying to sleep after a night shift is hard enough without a hot flash.\n\nSave this for your next run of nights. If you want help getting strong around your shifts, comment STRONG and I’ll message you.",
+  "why": "Your night-shift sleep reels are your most watched. This one points those viewers toward training with you.",
   "src": [
    "Cooling tips: University of Arizona",
    "https://apal.arizona.edu/sites/default/files/2026-08/APAL-Sleep-Strategies-for-Hot-Flashes-Night-Sweats-Perimenopause-Menopause.pdf"
@@ -190,7 +208,7 @@ const BASE=[
   "id": "three-on-four-off",
   "type": "sleep",
   "hook": "Three nights on, four off. Here’s where lifting goes.",
-  "script": "Nights one, two and three. You work. You eat. You sleep. That’s the program. Nobody’s handing out medals for burpees at 8 a.m.\n\nFirst day off. You’re a ghost. Go for a walk, get some daylight.\n\nSecond day off. Lift. Full body, forty minutes.\n\nThird day off. Easy day.\n\nFourth day off. Lift again.\n\nThat’s two real sessions a week. Every week. For years.\n\nTwo you actually do beats five you feel guilty about.\n\nWhat’s your rotation? Put it in the comments and I’ll tell you where I’d put the lifting.",
+  "script": "Nights one, two and three. You work. You eat. You sleep. That’s the program. Nobody’s handing out medals for burpees at 8 a.m.\n\nFirst day off. You’re a ghost. Go for a walk, get some daylight.\n\nSecond day off. Lift. Full body, forty minutes.\n\nThird day off. Easy day.\n\nFourth day off. Lift again.\n\nThat’s two real sessions a week. Every week. For years.\n\nTwo you actually do beats five you feel guilty about.\n\nWant help fitting the lifting into your shifts? Comment STRONG and I’ll message you.",
   "shots": [
    "Seven sticky notes or squares on a wall, opening line",
    "Point to the three nights",
@@ -198,8 +216,8 @@ const BASE=[
    "Two quick lifting clips for days 2 and 4",
    "To camera for “two you actually do”"
   ],
-  "caption": "3 on, 4 off:\nNights: work, eat, sleep\nOff day 1: walk\nOff day 2: lift\nOff day 3: easy\nOff day 4: lift\n\nTell me your rotation and I’ll tell you where I’d put it.",
-  "why": "People love to share their schedule. Answer every comment."
+  "caption": "3 on, 4 off:\nNights: work, eat, sleep\nOff day 1: walk\nOff day 2: lift\nOff day 3: easy\nOff day 4: lift\n\nWant help fitting it into your shifts? Comment STRONG and I’ll message you.",
+  "why": "It takes people who know you for sleep and shows them how you coach lifting. Answer every STRONG comment."
  },
  {
   "id": "five-pounds",
@@ -306,15 +324,15 @@ const BASE=[
   "id": "3am-food",
   "type": "sleep",
   "hook": "What to eat at 3 a.m. when the vending machine is winning.",
-  "script": "It’s 3 a.m. You’re looking at a honey bun. The honey bun is looking at you.\n\nHere’s what I’d pack instead.\n\nGreek yogurt. Two boiled eggs. Beef jerky. Cottage cheese, if you’re brave.\n\nPick one with protein. Add a piece of fruit. Done.\n\nProtein keeps you full longer, and it’s what your muscle is made from. During menopause, that muscle is harder to hang on to, so feed it.\n\nKeep it small. A huge meal at 3 a.m. and then trying to sleep at 9 is its own punishment.\n\nAnd if you eat the honey bun, you eat the honey bun. Just don’t let it be a nightly relationship.\n\nWhat’s in your bag tonight?",
+  "script": "It’s 3 a.m. You’re looking at a honey bun. The honey bun is looking at you.\n\nHere’s what I’d pack instead.\n\nGreek yogurt. Two boiled eggs. Beef jerky. Cottage cheese, if you’re brave.\n\nPick one with protein. Add a piece of fruit. Done.\n\nProtein keeps you full longer, and it’s what your muscle is made from. During menopause, that muscle is harder to hang on to, so feed it.\n\nKeep it small. A huge meal at 3 a.m. and then trying to sleep at 9 is its own punishment.\n\nAnd if you eat the honey bun, you eat the honey bun. Just don’t let it be a nightly relationship.\n\nFood is half of it. Lifting is the other half. If you want help with that part, comment STRONG and I’ll message you.",
   "shots": [
    "Stare down a vending machine or a honey bun",
    "Each food landing on the counter, one by one",
    "Pack a small lunch bag",
    "Deadpan last line, honey bun in hand"
   ],
-  "caption": "3 a.m. bag:\nGreek yogurt\n2 boiled eggs\nJerky\nCottage cheese\n+ a piece of fruit\n\nWhat’s in yours tonight?",
-  "why": "A real problem every night-shift worker has, and an easy question to answer in the comments."
+  "caption": "3 a.m. bag:\nGreek yogurt\n2 boiled eggs\nJerky\nCottage cheese\n+ a piece of fruit\n\nWant help with the lifting part? Comment STRONG and I’ll message you.",
+  "why": "A real problem every night-shift worker has, and it leads into the training you coach."
  },
  {
   "id": "bone-density",
@@ -357,16 +375,17 @@ const BASE=[
  {
   "id": "tell-me-your-shift",
   "type": "sleep",
-  "hook": "48/96, Kelly, or straight nights? Tell me your shift.",
-  "script": "Every sleep tip online is written for someone who gets home at five thirty and owns a candle.\n\nThat’s not you.\n\nSo here’s the deal. Comment your schedule. When you work, when you get home, and what’s hardest right now.\n\nI’ll pick one, and build the sleep and the lifting around it. In a video. For free.\n\nIf your schedule is truly evil, even better. I like a puzzle.\n\nGo.",
+  "hook": "48/96, Kelly, or straight nights? I’ll fit your workouts around it.",
+  "script": "Most workout plans are written for someone who gets home at five thirty.\n\nThat’s not you.\n\nSo comment your schedule. When you work, when you get home, and how many days you can realistically train.\n\nI’ll pick one and build the lifting around it. In a video. For free.\n\nIf your schedule is awful, even better. I like a puzzle.\n\nAnd if you want me to coach you through it, comment STRONG and I’ll message you.",
   "shots": [
    "To camera, walking toward it",
-   "Blow out a candle, no expression",
+   "Hold up a normal workout plan, then toss it",
    "Scroll through comments on your phone",
-   "Point down for the last word"
+   "Write a training week on a whiteboard",
+   "Back to camera for the last line"
   ],
-  "caption": "Drop your schedule:\n1. When you work\n2. When you get home\n3. What’s hardest right now\n\nI’ll build one of them into a video.",
-  "why": "Your 48/96 and Kelly schedule reels did well. The comments give you your next videos."
+  "caption": "Drop your schedule:\n1. When you work\n2. When you get home\n3. How many days you can train\n\nI’ll build one of them into a video. Want me to coach you through it? Comment STRONG.",
+  "why": "Your 48/96 and Kelly schedule reels did well. This one turns that interest into training."
  }
 ];
 
@@ -408,7 +427,7 @@ async function connect(){
   const m={};s.docs.forEach(d=>m[d.id]={...d.data()});saved=m;
   if(!s.metadata.fromCache){clearTimeout(slow);if(!ready)say('');ready=true;Object.keys(pend).forEach(flush)}
   soft()},()=>{clearTimeout(slow);local('Lost the shared copy. Changes are saving on this phone only. Reopen the page to reconnect.')})}
-const soft=()=>{if(!editing&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)||document.activeElement?.type==='checkbox')render()};
+const soft=()=>{if(!editing&&!$('rf')&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)||document.activeElement?.type==='checkbox')render()};
 
 const LOGO='<svg class="logo" viewBox="138 88 386 438" role="img" aria-label="LeSage Performance"><path fill="#fff" fill-rule="evenodd" d="M140 163 218 90V364H268V211H444A78 78 0 0 1 444 368H346V446L268 524V429H140ZM346 274V302H440A14 14 0 0 0 440 274Z"/><path fill="#EF9F27" d="M351 374H417L351 440Z"/></svg>';
 const col=t=>`--c:${T[t][1]};--t:${T[t][2]}`;
@@ -416,17 +435,15 @@ const cur=()=>{const h=location.hash.slice(1);if(!h.startsWith('v-'))return null
 
 function home(){
  const a=all(),made=a.filter(v=>v.status!=='todo'),nx=a.find(v=>v.status==='todo');
- const pl=a.map((_,i)=>{const v=made[i];return `<i class="pl${v?' on':''}"${v?` style="${col(v.type)}"`:''}></i>`}).join('');
  const F={todo:'To film',filmed:'Filmed',posted:'Posted',all:'All'},n=k=>k==='all'?a.length:a.filter(v=>v.status===k).length;
  const list=a.filter(v=>filter==='all'||v.status===filter);
  return `<header class="top"><div class="pic"></div><div class="in">${LOGO}<h1>Roman’s film list</h1>
- <div class="bar"><div class="bell" aria-hidden="true"><div class="side">${pl}</div><div class="grip"></div><div class="side">${pl}</div></div>
- <p>${made.length} of ${a.length} filmed. Every video loads a plate.</p></div></div></header>
+ <p>${made.length} of ${a.length} filmed, ${a.filter(v=>v.status==='posted').length} posted</p></div></header>
  <div class="next"><div class="in">${nx?`<p class="meta">Film this next</p><h2>${esc(nx.hook)}</h2><a class="btn" href="#v-${esc(nx.id)}">Open the script</a>`:`<h2>Everything’s filmed. Add the next idea.</h2><button data-a="add" style="justify-self:start">Add an idea</button>`}</div></div>
  <div class="in"><div class="tabs">${Object.keys(F).map(k=>`<button data-f="${k}" aria-pressed="${k===filter}">${F[k]} ${n(k)}</button>`).join('')}</div>
  ${list.length?`<ul class="cards">${list.map(v=>`<li><a href="#v-${esc(v.id)}" style="${col(v.type)}"><h3>${esc(v.hook||'Untitled idea')}</h3><div><span>${T[v.type][0]}</span><span>${filter==='all'&&v.status!=='todo'?F[v.status]:v.done.length?v.done.length+' of '+v.shots.length+' shots':v.shots.length+' shots'}</span></div></a></li>`).join('')}</ul>`:`<p class="empty">${filter==='posted'?'Nothing posted yet. Mark a video Posted and it moves here.':filter==='filmed'?'Nothing waiting to post. Mark a video Filmed and it moves here.':'Nothing left to film.'}</p>`}
- <div class="row add"><button class="quiet" data-a="add">Add an idea</button><button class="quiet" data-a="update">Copy my progress</button></div>
- <p class="foot">The scripts are first drafts. Change any line so it sounds like you.${WEB?' Your ticks, notes and edits save on this device.':''}</p></div>`}
+ <div class="row add"><button class="quiet" data-a="update">Copy my progress</button></div>
+ <p class="foot">The scripts are first drafts. Change any line so it sounds like you.${WEB?' Your ticks, notes, edits and results save on this device only. Add this page to your home screen and always open it from there, so your phone keeps them.':''}</p></div>`}
 
 function video(v){
  const cs=v.src;
@@ -434,11 +451,46 @@ function video(v){
  <p class="meta">${[T[v.type][0],v.shots.length+' shots',secs(v.hook+' '+v.script)].filter(Boolean).join(' · ')}</p>
  <button class="go" data-a="prompt">Start teleprompter</button></div></header>
  <div class="in"><div class="st" role="group" aria-label="Status">${[['todo','To film'],['filmed','Filmed'],['posted','Posted']].map(([k,t])=>`<button data-s="${k}" aria-pressed="${v.status===k}">${t}</button>`).join('')}</div>
- <div class="cols"><div class="b"><section><div class="hd"><h2>What to say</h2><button class="quiet" data-a="edit">Edit</button></div><div class="say">${paras(v).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section></div>
- <div class="a"><section><h2>Shots to get</h2>${v.shots.length?`<ul class="shots">${v.shots.map((s,i)=>`<li><label><input type="checkbox" id="shot-${i}" data-i="${i}" ${v.done.includes(s)?'checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul>`:'<p class="why">No shots yet. Tap Edit to add some.</p>'}</section></div>
- <div class="c">${v.caption?`<section><h2>Caption</h2><p class="cap">${esc(v.caption)}</p><button data-a="copy">Copy caption</button></section>`:''}
- <section><h2><label for="notes">Your notes</label></h2><textarea id="notes" rows="3" placeholder="Best take, what to fix, what to try">${esc(v.notes)}</textarea></section>
- ${v.why?`<section class="why"><h2 style="color:var(--navy)">Why this one</h2><p>${esc(v.why)}</p>${cs?`<p><a href="${esc(cs[1])}">${esc(cs[0])}</a></p>`:''}</section>`:''}</div></div></div>`}
+ </div><div class="jump" role="group" aria-label="Jump to"><div class="in">${[['shots','Shots'],['script','Script'],['caption','Caption'],['mynotes','Notes']].map(([k,t])=>`<button data-j="s-${k}">${t}</button>`).join('')}</div></div><div class="in">
+ ${v.status==='posted'?`<div class="row" style="padding-top:20px"><a class="btn go" href="#r-${esc(v.id)}">${logged(v)?'Update results':'Log results'}</a></div>`:''}
+ <div class="cols"><div class="b"><section id="s-script"><div class="hd"><h2>What to say</h2><button class="quiet" data-a="edit">Edit</button></div><div class="say">${paras(v).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section></div>
+ <div class="a"><section id="s-shots"><h2>Shots to get</h2>${v.shots.length?`<ul class="shots">${v.shots.map((s,i)=>`<li><label><input type="checkbox" id="shot-${i}" data-i="${i}" ${v.done.includes(s)?'checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul>`:'<p class="why">No shots yet. Tap Edit to add some.</p>'}</section></div>
+ <div class="c">${v.caption?`<section id="s-caption"><h2>Caption</h2><p class="cap">${esc(v.caption)}</p><button data-a="copy">Copy caption</button></section>`:''}
+ <section id="s-mynotes"><h2><label for="notes">Your notes</label></h2><textarea id="notes" rows="3" placeholder="Best take, what to fix, what to try">${esc(v.notes)}</textarea></section>
+ ${v.why?`<section class="why"><h2 style="color:var(--navy)">Why this one</h2><p>${esc(v.why)}</p>${cs?`<p><a href="${esc(cs[1])}">${esc(cs[0])}</a></p>`:''}</section>`:''}</div></div>${near(v)}</div>`}
+
+const near=v=>{const a=all(),i=a.findIndex(x=>x.id===v.id),p=a[i-1],n=a[i+1],L=(x,t)=>x?`<a href="#v-${esc(x.id)}" style="${col(x.type)}"><small>${t}</small>${esc(x.hook||'Untitled idea')}</a>`:'<span></span>';return `<nav class="pn" aria-label="More videos">${L(p,'Previous')}${L(n,'Next')}</nav>`};
+
+/* results: numbers stay in this device's storage, never in the repo */
+const NUM=[['views','Views'],['watch','Average watch time (seconds)'],['taps','Link taps'],['msgs','Messages about training'],['clients','New clients']];
+const res=v=>v.res&&typeof v.res==='object'?v.res:{},has=x=>typeof x==='number'&&isFinite(x),logged=v=>NUM.some(([k])=>has(res(v)[k]));
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toJSON().slice(0,10)};
+const age=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?Math.round((new Date(today()+'T00:00')-new Date(d+'T00:00'))/864e5):null;
+const num=s=>{s=String(s).trim().toLowerCase().replace(/,/g,'');if(!s)return undefined;let m=s.match(/^(\d+):(\d\d)$/);if(m)return m[1]*60+ +m[2];m=s.match(/^(\d*\.?\d+)\s*([km]?)$/);return m?Math.round(m[1]*({k:1e3,m:1e6}[m[2]]||1)*10)/10:NaN};
+const fmt=n=>n.toLocaleString('en-US'),plural=(n,w)=>fmt(n)+' '+w+(n===1?'':'s');
+const sum=(a,k)=>a.reduce((t,v)=>t+(has(res(v)[k])?res(v)[k]:0),0);
+const mid=a=>{a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2};
+const line=v=>{const x=res(v);return[has(x.clients)&&plural(x.clients,'client'),has(x.msgs)&&plural(x.msgs,'message'),has(x.views)&&plural(x.views,'view'),has(x.taps)&&plural(x.taps,'link tap'),has(x.watch)&&x.watch+' sec watched'].filter(Boolean).join(' · ')};
+const best=()=>all().filter(logged).sort((a,b)=>['clients','msgs','taps','views'].reduce((o,k)=>o||(res(b)[k]||0)-(res(a)[k]||0),0));
+const topics=L=>Object.keys(T).map(t=>{const a=L.filter(v=>v.type===t),w=a.filter(v=>has(res(v).views)).map(v=>res(v).views);return{t,n:a.length,views:w.length?Math.round(mid(w)):null,msgs:sum(a,'msgs'),clients:sum(a,'clients')}}).filter(x=>x.n).sort((a,b)=>b.clients-a.clients||b.msgs-a.msgs||b.views-a.views);
+function results(){
+ const P=all().filter(v=>v.status==='posted'),L=best(),W=P.filter(v=>!logged(v)),G=topics(L),mx=Math.max(1,...G.map(g=>g.views||0));
+ return `<header class="rh"><div class="in"><h1>Results</h1><div class="sum"><span><b>${fmt(sum(L,'clients'))}</b>new client${sum(L,'clients')===1?'':'s'}</span><span><b>${fmt(sum(L,'msgs'))}</b>message${sum(L,'msgs')===1?'':'s'}</span><span><b>${fmt(sum(L,'views'))}</b>views</span></div></div></header>
+ <div class="in res">${W.length?`<section><h2>Waiting for numbers</h2><ul class="rows">${W.map(v=>{const n=age(res(v).posted);return `<li><a href="#r-${esc(v.id)}"><span>${esc(v.hook)}<small>${n===null?'Posted':n<=0?'Posted today':'Posted '+plural(n,'day')+' ago'}${n!==null&&n<7?'. Log it on day 7':''}</small></span><em>Log</em></a></li>`}).join('')}</ul></section>`:''}
+ ${L.length?`<section><h2>What’s working</h2>${L.length<3?`<p>Log ${plural(3-L.length,'more video')} to compare topics.</p>`:`<div class="tp">${G.map(g=>`<div style="display:block;${col(g.t)}"><div><span>${T[g.t][0]}</span><span>${plural(g.clients,'client')}, ${plural(g.msgs,'message')}</span></div><i style="width:${(g.views||0)/mx*100}%"></i><small class="why">${g.views===null?'No views logged':'Typical video: '+plural(g.views,'view')}, from ${plural(g.n,'video')}</small></div>`).join('')}</div>`}</section>
+ <section><h2>Every video, best first</h2><ul class="rows">${L.map(v=>`<li><a href="#r-${esc(v.id)}"><span>${esc(v.hook)}<small>${esc(line(v))}</small></span></a></li>`).join('')}</ul></section>
+ <section><h2>Plan the next videos</h2><p style="margin-bottom:14px">Copy your results and paste them to Claude. It will suggest the next shot lists from what brought in clients.</p><button class="go" data-a="learn">Copy results for Claude</button></section>`
+ :W.length?'':'<section><h2>No results yet</h2><p>Mark a video Posted, then come back 7 days later and log its numbers. You’ll see which topics bring in clients.</p></section>'}
+ <details><summary>Back up or move to another phone</summary><p>Your results are saved on this device only. Copy a backup and keep it somewhere private.</p><div class="row"><button class="quiet" data-a="backup">Copy backup</button></div><label class="f" style="margin-top:18px">Restore a backup<textarea id="bk" rows="3" placeholder="Paste a backup here"></textarea></label><button class="quiet" data-a="restore">Restore</button><p id="bkm" role="status"></p></details></div>`}
+function rform(v){const x=res(v),val=k=>has(x[k])?x[k]:'';
+ return `<header class="vh" style="${col(v.type)}"><div class="in"><a class="back" href="#results">‹ Results</a><h1>${esc(v.hook)}</h1></div></header>
+ <form class="in" id="rf"><p style="margin-bottom:20px">Open the reel in Instagram and tap View insights. Log it 7 days after posting so every video is compared fairly. Leave blank anything you can’t see.</p>
+ <label class="f">Date posted<input type="date" id="r-posted" max="${today()}" value="${esc(x.posted||today())}"></label>
+ <div class="two">${NUM.map(([k,t])=>`<label class="f">${t}<input type="text" inputmode="${k==='views'||k==='watch'?'text':'numeric'}" autocomplete="off" id="r-${k}" value="${val(k)}"></label>`).join('')}</div>
+ <p class="why" style="margin-bottom:18px">For messages and clients, ask each new person which video they saw. Don’t type anyone’s name.</p>
+ <p id="re" role="alert" style="color:var(--red);font-weight:700"></p>
+ <div class="row"><button class="go">Save results</button></div></form>`}
+const learn=()=>{const L=best();return['Here are the results from my film list. Clients matter most, then messages about training, then views.','',...L.map(v=>'- "'+v.hook+'" ('+T[v.type][0]+(res(v).posted?', posted '+res(v).posted:'')+(has(res(v).day)?', logged day '+res(v).day:'')+'): '+line(v)),'','Tell me what is working and what is not. Say so if there are too few videos to know. Then suggest my next 5 videos with shot lists, and end each one by inviting people to train with me.','Keep these numbers private. Do not put them in the public repo or on the page.'].join('\n')};
 
 function form(v,d){return `<header class="vh" style="${col(v.type)}"><div class="in"><h1>${v.hook?'Edit this video':'New idea'}</h1></div></header>
  <form class="in" id="ed"><label class="f">Opening line<textarea id="e-hook" rows="2">${esc(d.hook)}</textarea></label>
@@ -448,7 +500,9 @@ function form(v,d){return `<header class="vh" style="${col(v.type)}"><div class=
  <label class="f">Caption<textarea id="e-caption" rows="5">${esc(d.caption)}</textarea></label>
  <div class="row"><button class="go">Save</button><button type="button" class="quiet" data-a="cancel">Cancel</button>${base[v.id]?'<button type="button" class="quiet" data-a="reset">Use the original script</button>':'<button type="button" class="quiet" data-a="del">Delete idea</button>'}</div></form>`}
 
-function render(){const v=cur();app.innerHTML=v?(editing===v.id?form(v,draft):video(v)):home();document.title=v&&v.hook?v.hook:'Roman’s film list'}
+const rcur=()=>{const h=location.hash.slice(1);return h.startsWith('r-')?all().find(v=>v.id===h.slice(2)):null};
+function render(){const v=cur(),q=rcur(),R=location.hash==='#results';app.innerHTML=v?(editing===v.id?form(v,draft):video(v)):q?rform(q):R?results():home();document.title=v&&v.hook?v.hook:q||R?'Results':'Roman’s film list';
+ for(const[i,on]of[['nl',!q&&!R],['nr',q||R]])on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current')}
 const readForm=()=>({hook:$('e-hook').value,type:$('e-type').value,script:$('e-script').value,shots:$('e-shots').value,caption:$('e-caption').value});
 const openEdit=v=>{editing=v.id;draft={hook:v.hook,type:v.type,script:v.script,shots:v.shots.join('\n'),caption:v.caption};render();scrollTo(0,0)};
 let nt,armed=0;
@@ -458,26 +512,40 @@ app.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b){const a=e.target.closest('.cards a,.next a');if(a)homeY=scrollY;return}
  const v=cur(),d=b.dataset;
  if(d.f){filter=d.f;render();return}
- if(d.s){notes();save(v.id,{status:d.s});render();return}
- if(d.a==='add'){homeY=scrollY;const id='idea-'+Date.now().toString(36);pend[id]={hook:'',made:Date.now(),fresh:1};location.hash='v-'+id;openEdit(get(id))}
+ if(d.s){notes();const y=scrollY;save(v.id,{status:d.s,...(d.s==='posted'&&!res(v).posted?{res:{...res(v),posted:today()}}:{})});render();scrollTo(0,y);return}
+ if(d.j){$(d.j)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ if(d.a==='add')add();
  if(d.a==='edit'){notes();openEdit(v)}
  if(d.a==='cancel'){editing=null;if(pend[v.id]?.fresh&&!v.hook){delete pend[v.id];location.hash='list'}else render()}
  if(d.a==='reset'){if(b.dataset.ok){editing=null;save(v.id,{hook:undefined,type:undefined,script:undefined,shots:undefined,caption:undefined});render();scrollTo(0,0)}else{b.dataset.ok=1;b.textContent='Tap again to replace your version'}}
  if(d.a==='del'){if(b.dataset.ok){editing=null;if(pend[v.id]?.fresh)delete pend[v.id];else save(v.id,{gone:true});location.hash='list'}else{b.dataset.ok=1;b.textContent='Tap again to delete'}}
  if(d.a==='copy'){try{await navigator.clipboard.writeText(v.caption);b.textContent='Copied'}catch(x){const r=document.createRange();r.selectNodeContents(app.querySelector('.cap'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected. Now copy it.'}setTimeout(()=>b.textContent='Copy caption',2500)}
- if(d.a==='update'){const t=report();try{await navigator.clipboard.writeText(t);b.textContent='Copied. Paste it in a text.'}catch(x){b.insertAdjacentHTML('afterend',`<textarea id="rep" rows="8" readonly>${esc(t)}</textarea>`);$('rep').select();b.textContent='Select and copy this'}setTimeout(()=>{if(b.isConnected)b.textContent='Copy my progress'},3500)}
+ if(d.a==='update')put(b,report());
+ if(d.a==='learn')put(b,learn());
+ if(d.a==='backup')put(b,JSON.stringify({film:1,data:Object.fromEntries(Object.keys(saved).map(k=>[k,clean({...saved[k],...sending[k],...pend[k]})]))}));
+ if(d.a==='restore'){let o;try{o=JSON.parse($('bk').value)}catch(x){}
+  const ok=o&&o.film===1&&o.data&&typeof o.data==='object',E=ok?Object.entries(o.data).filter(([k,x])=>/^[a-z0-9-]+$/.test(k)&&x&&typeof x==='object'&&!Array.isArray(x)):[];
+  if(!E.length){$('bkm').textContent='That isn’t a full backup. Copy it again and paste all of it.';return}
+  if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to replace what’s here';return}
+  E.forEach(([k,x])=>save(k,x));render();$('bkm').textContent='Restored '+plural(E.length,'video')+'.';$('bkm').closest('details').open=true}
  if(d.a==='prompt')prompter(v)});
+const put=async(b,t)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(x){$('rep')?.remove();b.insertAdjacentHTML('afterend',`<textarea id="rep" rows="8" readonly>${esc(t)}</textarea>`);$('rep').select();b.textContent='Select and copy this'}setTimeout(()=>{if(b.isConnected)b.textContent=o},3000)};
+function add(){notes();homeY=scrollY;const id='idea-'+Date.now().toString(36);pend[id]={hook:'',made:Date.now(),fresh:1};location.hash='v-'+id;openEdit(get(id))}
+$('na').onclick=()=>{if(!$('pr').hidden||editing&&pend[editing]?.fresh)return;add()};
 const report=()=>{const a=all(),n={todo:'To film',filmed:'Filmed',posted:'Posted'},L=['Film list update'];
  for(const k of['posted','filmed'])L.push('',n[k]+':',...(a.filter(v=>v.status===k).map(v=>'- '+v.hook).concat([]).length?a.filter(v=>v.status===k).map(v=>'- '+v.hook):['- none yet']));
  for(const v of a){const o=base[v.id],x=[];if(v.notes)x.push('Notes: '+v.notes);if(!o||o.hook!==v.hook||o.script!==v.script)x.push((o?'Script I changed:':'New idea:')+'\n'+[v.hook,v.script].filter(Boolean).join('\n\n'));if(v.status==='todo'&&v.done.length)x.push(v.done.length+' of '+v.shots.length+' shots done');if(x.length)L.push('',v.hook,...x)}
  return L.join('\n')};
 app.addEventListener('change',e=>{const v=cur();if(e.target.dataset.i!==undefined&&v){const s=v.shots[+e.target.dataset.i];save(v.id,{done:e.target.checked?[...new Set([...v.done,s])]:v.done.filter(x=>x!==s)})}else if(e.target.id==='notes')notes()});
 app.addEventListener('input',e=>{if(e.target.id==='notes'){clearTimeout(nt);nt=setTimeout(notes,900)}else if(editing&&$('ed'))draft=readForm()});
-app.addEventListener('submit',e=>{e.preventDefault();const v=cur(),d=readForm();
+app.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='rf'){const q=rcur(),x={posted:$('r-posted').value||undefined};for(const[k,t]of NUM){const n=num($('r-'+k).value);if(Number.isNaN(n)){$('re').textContent=t+' needs a number, like 1250 or 12.4K.';$('r-'+k).focus();return}x[k]=n}
+  const n=age(x.posted);if(n!==null)x.day=n;save(q.id,{res:clean(x),status:'posted'});location.hash='results';return}
+ const v=cur(),d=readForm();
  if(!d.hook.trim()){$('e-hook').focus();return}
  const shots=[...new Set(d.shots.split('\n').map(s=>s.trim()).filter(Boolean))];editing=null;
  const n={hook:d.hook.trim(),type:d.type,script:d.script.trim(),shots,done:v.done.filter(x=>shots.includes(x)),caption:d.caption.trim(),fresh:0};for(const k in n)if(JSON.stringify(n[k])===JSON.stringify(v[k]))delete n[k];save(v.id,n);render();scrollTo(0,0)});
-addEventListener('hashchange',()=>{if(!$('pr').hidden)close();const v=cur();if(!v||editing!==v.id)editing=null;render();scrollTo(0,v?0:homeY)});
+addEventListener('hashchange',()=>{if(!$('pr').hidden)close();const v=cur();if(!v||editing!==v.id)editing=null;render();scrollTo(0,/^#(v-|r-|results)/.test(location.hash)?0:homeY)});
 
 /* teleprompter */
 let raf=0,last=0,pos=0,run=false,cdt,lock=null,P={size:Math.min(64,Math.max(34,innerWidth*.095)),speed:45,flip:false,...ls('prompter')};
