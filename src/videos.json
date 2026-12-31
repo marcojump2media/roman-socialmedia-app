@@ -102,6 +102,30 @@
     "why": "It answers the question everyone has, with your sense of humor."
   },
   {
+    "id": "carry-groceries",
+    "type": "lift",
+    "hook": "I’ll carry your groceries. I won’t carry your squat.",
+    "script": [
+      "I’ll get the door. I’ll get the heavy bag. Happy to.",
+      "But when that bar is in front of you, I’m keeping my hands to myself.",
+      "A lot of men get nice and start taking weight off. “Careful.” Careful of what? You’ve carried kids, couches and entire Thanksgivings.",
+      "Menopause changed some things. It didn’t turn you into glass.",
+      "If your doctor gave you limits, we work inside them. If not, add five pounds.",
+      "I’ll stand right there. I’ll watch every rep. And I’ll tell you when you had two more.",
+      "That’s not me being hard on you. That’s respect.",
+      "Send this to a woman who’s stronger than she lets on."
+    ],
+    "shots": [
+      "Arms full of grocery bags, deadpan, opening line",
+      "Set the bags down next to a loaded barbell",
+      "Step back from the bar and fold your arms",
+      "Slide a small plate onto the bar for “add five pounds”",
+      "Close up, no smile, for “that’s respect”"
+    ],
+    "caption": "I’ll get the door. You get the bar.\n\nSend this to a woman who’s stronger than she lets on.",
+    "why": "Your man card, used well. Good manners and high standards in the same breath, and no apology for either."
+  },
+  {
     "id": "three-on-four-off",
     "type": "sleep",
     "hook": "Three nights on, four off. Here’s where lifting goes.",
@@ -150,6 +174,29 @@
     "why": "Funny, useful and easy to send to a friend."
   },
   {
+    "id": "wife-started-lifting",
+    "type": "me",
+    "hook": "Guys. Your wife started lifting. Here’s your whole job.",
+    "script": [
+      "One. Say nothing about her form. You learned to deadlift from a guy named Kyle.",
+      "Two. Don’t grab the bar unless she’s stuck. It’s slow because it’s heavy. That’s the point.",
+      "Three. Guard her hour. Dinner, kids, dog, phone. That’s you now. Treat it like the fourth quarter.",
+      "Four. When she hits a number she’s never hit, do not tell her yours.",
+      "She’s not doing this to get smaller for you. She’s doing it so she’s still strong at eighty.",
+      "Try to keep up.",
+      "Ladies, send it to him. I’ll take the heat."
+    ],
+    "shots": [
+      "To camera like a coach at halftime, whistle optional",
+      "Mouth open to give advice, then close it",
+      "Hands hovering near a barbell, then slowly pulled back",
+      "Dish towel over your shoulder, stirring a pot",
+      "Close up for “try to keep up”, then walk off"
+    ],
+    "caption": "The whole job:\n1. Say nothing about her form\n2. Hands off the bar\n3. Guard her hour\n4. Keep your numbers to yourself\n\nSend it to him. Blame me.",
+    "why": "You’re the one man who can say this to other men. She’s the one who hits send."
+  },
+  {
     "id": "coffee-study",
     "type": "sci",
     "hook": "I read the study so you don’t have to. This one’s about your coffee.",
@@ -176,6 +223,34 @@
     ]
   },
   {
+    "id": "stronger-after",
+    "type": "sci",
+    "hook": "“It’s too late to get strong after menopause.” Somebody should’ve told these women.",
+    "script": [
+      "Researchers put women between forty and sixty on a barbell program. Some before menopause, some after.",
+      "Ten weeks. Twice a week. Coached the whole time.",
+      "One group past menopause went from squatting about 85 pounds to about 135.",
+      "And the women who hadn’t hit menopause yet? No real difference in strength gained.",
+      "Now the part people skip. The women past menopause got stronger, but they didn’t add muscle. The researchers think they needed more sets.",
+      "So you’re not too late. You may just need more work than the pamphlet says.",
+      "It’s a small study. Thirty-one women finished. I’d still bet on your legs.",
+      "What are you squatting right now? Put the number in the comments. Zero counts."
+    ],
+    "shots": [
+      "Read the opening quote off your phone, unimpressed",
+      "Text on screen: 10 weeks, 2x a week",
+      "Load the bar from 85 to 135 pounds, plate by plate",
+      "One clean squat, side angle, no talking",
+      "Close up for “I’d still bet on your legs”"
+    ],
+    "caption": "Past menopause. 10 weeks of coached barbell work. Squat max from about 85 to about 135 pounds in one group.\n\nThey got stronger without adding muscle, so more sets may matter. Small study, 31 women finished.\n\nWhat’s your number? Zero counts.",
+    "why": "Loading the bar tells the whole story. Including the part that didn’t work is why she’ll trust you.",
+    "src": [
+      "Isenmann et al., BMC Women’s Health, 2023",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10559623/"
+    ]
+  },
+  {
     "id": "too-much",
     "type": "me",
     "hook": "Things I care about too much: sleep, squats, and Brandon Sanderson.",
@@ -195,6 +270,34 @@
     ],
     "caption": "Sleep, squats, Sanderson.\n\nWhat do you care about too much?",
     "why": "No advice in this one, just you. Change the details so they’re true."
+  },
+  {
+    "id": "borrow-my-nerve",
+    "type": "sci",
+    "hook": "Women who lift with a trainer pick heavier weights. I have a theory.",
+    "script": [
+      "Researchers asked forty-six women who already lifted to choose their own weight for ten reps.",
+      "The ones who trained alone picked about forty-two percent of their max. The ones with a trainer, about fifty-one.",
+      "Now, they were young, around twenty-seven on average. And it doesn’t prove the trainer was the reason.",
+      "But here’s my theory. You don’t need a man to explain a dumbbell to you. You need one person in the room who isn’t nervous about you picking it up.",
+      "So borrow my nerve. Next workout, first exercise, take the next size up. Eight clean reps.",
+      "If it’s ugly, put it back. No shame.",
+      "If it’s not, that’s your weight now.",
+      "Tell me what you picked up."
+    ],
+    "shots": [
+      "Standing at a dumbbell rack, opening line",
+      "Text on screen: alone 42%, with a trainer 51%",
+      "Hand reaches for one dumbbell, stops, moves up one size",
+      "Hold that dumbbell out to the camera for “borrow my nerve”",
+      "8 clean reps, front angle"
+    ],
+    "caption": "Next workout, first exercise: one size up. 8 clean reps.\n\nUgly? Put it back. Clean? That’s your weight now.\n\nTell me what you picked up. (2008 study, 46 women who already lifted, average age about 27.)",
+    "why": "It makes the case for having a coach without a sales pitch, and she can try it today.",
+    "src": [
+      "Ratamess et al., 2008",
+      "https://pubmed.ncbi.nlm.nih.gov/18296962/"
+    ]
   },
   {
     "id": "3am-food",
@@ -244,6 +347,34 @@
     "src": [
       "LIFTMOR trial",
       "https://pubmed.ncbi.nlm.nih.gov/28975661/"
+    ]
+  },
+  {
+    "id": "hot-flash-follow-up",
+    "type": "sci",
+    "hook": "Lifting cut hot flashes by almost half. Then I read the follow-up.",
+    "script": [
+      "Fifty-eight women past menopause. One group lifted three times a week for fifteen weeks. The other changed nothing.",
+      "The lifters’ moderate and severe hot flashes dropped about forty-four percent. The other group barely moved.",
+      "I could stop right there and sell you something.",
+      "But two years later, there was no clear difference between the groups. The other women had been given gym memberships by then too, so it’s messy.",
+      "My honest read? Lifting might help. It is not a cure, and I’d walk away from any man who promises you one.",
+      "Lift for your legs, your bones and the stairs. If you run cooler too, take the win.",
+      "And if hot flashes are wrecking your life, call your doctor. That’s their job. I’m the barbell guy.",
+      "Follow for the next one. I read the boring part too."
+    ],
+    "shots": [
+      "To camera, excited, then the smile drops on “follow-up”",
+      "Text on screen: 15 weeks, about 44% fewer",
+      "Flip or scroll to the second study and squint at it",
+      "Shake your head for “sell you something”",
+      "Pick up a barbell and walk off for the last line"
+    ],
+    "caption": "15 weeks of lifting: about 44% fewer moderate and severe hot flashes. 2 years later: no clear difference between the groups.\n\nMight help. Not a cure. Still worth lifting.\n\nBerin et al., 2019, 58 women. The follow-up came out in 2024.",
+    "why": "Anyone can post the good half of a study. Telling the whole thing is what makes you different.",
+    "src": [
+      "Berin et al., 2019",
+      "https://pubmed.ncbi.nlm.nih.gov/31239119/"
     ]
   },
   {
