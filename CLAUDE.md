@@ -27,6 +27,7 @@ Each video has:
 Videos show in file order, and the first unfilmed one is "Film this next".
 Change `src/page.html` (look and behavior) only when asked. Test it at 390px wide afterwards.
 Edits made inside the page stay on that phone and cover the published version there. "Use the original script" clears them.
+Delete in a tile's three-dot menu only hides the video on that device; it can be restored from the Deleted tab. To remove a video for everyone, take it out of `src/videos.json` when the person asks.
 
 ## Results
 

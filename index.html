@@ -63,8 +63,13 @@ input[type=date]{display:block;width:100%;margin-top:6px;border:2px solid var(--
 .tabs button{min-height:44px;padding:8px 10px;font-size:15px;background:#ebe5da;color:var(--navy)}
 .tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.cards a{display:flex;flex-direction:column;gap:18px;justify-content:space-between;height:100%;min-height:150px;padding:18px;border-radius:16px;background:var(--c);color:var(--t);text-decoration:none}
-.cards h3{font-size:22px}
+.cards li{position:relative}.cards .tile{display:flex;flex-direction:column;gap:18px;justify-content:space-between;height:100%;min-height:150px;padding:18px;border-radius:16px;background:var(--c);color:var(--t);text-decoration:none}
+.cards h3{font-size:22px;padding-right:34px}
+.cards .dots{position:absolute;top:6px;right:6px;width:48px;padding:0;background:none;color:var(--t)}.dots svg{width:24px;height:24px;fill:currentColor}
+.cards .menu{display:block;font-size:16px;position:absolute;top:54px;right:10px;z-index:3;min-width:170px;padding:6px;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(8,26,48,.35)}
+.menu button{width:100%;justify-content:flex-start;background:none;color:var(--navy);border-radius:8px}.menu button+button{color:var(--red)}.menu button:hover{background:var(--warm)}
+.cards .tile .quiet{align-self:flex-start;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:6;max-width:440px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 6px 6px 18px;background:var(--deep);color:#fff;border-radius:14px;font-weight:500;box-shadow:0 8px 28px rgba(8,26,48,.35)}
 .cards div{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500}
 .empty{padding:24px 0;color:var(--soft)}
 .add{margin-block:22px 24px}
@@ -110,6 +115,7 @@ form{padding-block:24px 56px;max-width:720px}
 <div id="msg" role="status" hidden></div>
 <nav id="nav" aria-label="Menu"><a href="#list" id="nl">Videos</a><a href="#results" id="nr">Results</a><button id="na">Add idea</button></nav>
 <main id="app"></main>
+<div id="toast" role="status" hidden><span>Video deleted</span><button class="go" id="undo">Undo</button></div>
 <div id="pr" role="dialog" aria-label="Teleprompter" hidden>
 <div id="prs"><div id="prt"></div></div><div id="cd" hidden></div>
 <div class="ctl"><div><button id="pc">Close</button><button id="pm" aria-label="Smaller text">A−</button><button id="pp" class="go">Start</button><button id="pb" aria-label="Bigger text">A+</button><button id="pf">Flip</button></div>
@@ -396,7 +402,7 @@ const base=Object.fromEntries(BASE.map((b,i)=>[b.id,{...b,ord:i}]));
 const clean=o=>Object.fromEntries(Object.entries(o).filter(e=>e[1]!==undefined));
 const get=id=>{const x={status:'todo',done:[],notes:'',shots:[],hook:'',script:'',caption:'',type:'me',ord:999,...base[id],...clean({...saved[id],...sending[id],...pend[id]}),id};
  if(!T[x.type])x.type='me';if(!Array.isArray(x.shots))x.shots=[];if(!Array.isArray(x.done))x.done=[];if(!['todo','filmed','posted'].includes(x.status))x.status='todo';return x};
-const all=()=>[...new Set([...Object.keys(base),...Object.keys(saved),...Object.keys(sending),...Object.keys(pend)])].map(get).filter(v=>!v.gone).sort((a,b)=>a.ord-b.ord||(a.made||0)-(b.made||0));
+const all=del=>[...new Set([...Object.keys(base),...Object.keys(saved),...Object.keys(sending),...Object.keys(pend)])].map(get).filter(v=>!v.gone===!del).sort((a,b)=>a.ord-b.ord||(a.made||0)-(b.made||0));
 const secs=s=>{const n=Math.round((s.trim().split(/\s+/).length/2.6)/5)*5;return n<10?'':'About '+n+' seconds'};
 const paras=v=>[v.hook,...v.script.split(/\n\s*\n/)].map(s=>s.trim()).filter(Boolean);
 const say=t=>{msg.hidden=!t;msg.textContent=t||''};
@@ -434,13 +440,14 @@ const cur=()=>{const h=location.hash.slice(1);if(!h.startsWith('v-'))return null
 
 function home(){
  const a=all(),made=a.filter(v=>v.status!=='todo'),nx=a.find(v=>v.status==='todo');
- const F={todo:'To film',filmed:'Filmed',posted:'Posted',all:'All'},n=k=>k==='all'?a.length:a.filter(v=>v.status===k).length;
- const list=a.filter(v=>filter==='all'||v.status===filter);
+ const F={todo:'To film',filmed:'Filmed',posted:'Posted',all:'All'},n=k=>k==='gone'?all(true).length:k==='all'?a.length:a.filter(v=>v.status===k).length;
+ const D=all(true);if(filter==='gone'&&!D.length)filter='todo';if(D.length)F.gone='Deleted';
+ const list=filter==='gone'?D:a.filter(v=>filter==='all'||v.status===filter);
  return `<header class="top"><div class="pic"></div><div class="in">${LOGO}<h1>Roman’s film list</h1>
  <p>${made.length} of ${a.length} filmed, ${a.filter(v=>v.status==='posted').length} posted</p></div></header>
  <div class="next"><div class="in">${nx?`<p class="meta">Film this next</p><h2>${esc(nx.hook)}</h2><a class="btn" href="#v-${esc(nx.id)}">Open the script</a>`:`<h2>Everything’s filmed. Add the next idea.</h2><button data-a="add" style="justify-self:start">Add an idea</button>`}</div></div>
  <div class="in"><div class="tabs">${Object.keys(F).map(k=>`<button data-f="${k}" aria-pressed="${k===filter}">${F[k]} ${n(k)}</button>`).join('')}</div>
- ${list.length?`<ul class="cards">${list.map(v=>`<li><a href="#v-${esc(v.id)}" style="${col(v.type)}"><h3>${esc(v.hook||'Untitled idea')}</h3><div><span>${T[v.type][0]}</span><span>${filter==='all'&&v.status!=='todo'?F[v.status]:v.done.length?v.done.length+' of '+v.shots.length+' shots':v.shots.length+' shots'}</span></div></a></li>`).join('')}</ul>`:`<p class="empty">${filter==='posted'?'Nothing posted yet. Mark a video Posted and it moves here.':filter==='filmed'?'Nothing waiting to post. Mark a video Filmed and it moves here.':'Nothing left to film.'}</p>`}
+ ${list.length?`<ul class="cards">${list.map(v=>filter==='gone'?`<li><div class="tile" style="${col(v.type)}"><h3>${esc(v.hook||'Untitled idea')}</h3><button class="quiet" data-a="back" data-id="${esc(v.id)}">Restore</button></div></li>`:`<li style="${col(v.type)}"><a class="tile" href="#v-${esc(v.id)}"><h3>${esc(v.hook||'Untitled idea')}</h3><div><span>${T[v.type][0]}</span><span>${filter==='all'&&v.status!=='todo'?F[v.status]:v.done.length?v.done.length+' of '+v.shots.length+' shots':v.shots.length+' shots'}</span></div></a><button class="dots" data-a="menu" data-id="${esc(v.id)}" aria-haspopup="true" aria-expanded="false" aria-label="Edit or delete: ${esc(v.hook||'Untitled idea')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button></li>`).join('')}</ul>`:`<p class="empty">${filter==='posted'?'Nothing posted yet. Mark a video Posted and it moves here.':filter==='filmed'?'Nothing waiting to post. Mark a video Filmed and it moves here.':'Nothing left to film.'}</p>`}
  <div class="row add"><button class="quiet" data-a="update">Copy my progress</button></div>
  <p class="foot">Say these in your own words. Tap Edit to change any line that doesn’t sound like you.${WEB?' Your ticks, notes, edits and results save on this device only. Add this page to your home screen and always open it from there, so your phone keeps them.':''}</p></div>`}
 
@@ -507,15 +514,27 @@ const openEdit=v=>{editing=v.id;draft={hook:v.hook,type:v.type,script:v.script,s
 let nt,armed=0;
 const notes=()=>{clearTimeout(nt);const v=cur(),e=$('notes');if(v&&e&&e.value!==v.notes)save(v.id,{notes:e.value})};
 
+/* tile menu. Delete only hides the video on this device, so it can always be restored */
+let fromTile=false,lastGone=null,tt;
+const shut=()=>{const m=app.querySelector('.menu');if(!m)return null;const b=m.parentNode.querySelector('.dots');b.setAttribute('aria-expanded','false');m.remove();return b};
+const toast=id=>{lastGone=id;clearTimeout(tt);$('toast').hidden=!id;if(id)tt=setTimeout(()=>toast(null),8000)};
+$('undo').onclick=()=>{const id=lastGone;toast(null);if(id){save(id,{gone:undefined});const y=scrollY;if(!editing&&!cur()&&!rcur())render();scrollTo(0,y)}};
+document.addEventListener('click',e=>{if(!e.target.closest('.menu,.dots'))shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()?.focus()});
+const leave=()=>{if(!fromTile)return false;fromTile=false;location.hash='list';return true};
+
 app.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b){const a=e.target.closest('.cards a,.next a');if(a)homeY=scrollY;return}
  const v=cur(),d=b.dataset;
+ if(d.a==='menu'){const open=b.getAttribute('aria-expanded')==='true';shut();if(!open){b.setAttribute('aria-expanded','true');b.insertAdjacentHTML('afterend',`<div class="menu"><button data-a="tedit" data-id="${esc(d.id)}">Edit</button><button data-a="tdel" data-id="${esc(d.id)}">Delete</button></div>`);b.nextElementSibling.firstChild.focus({preventScroll:true})}return}
+ if(d.a==='tedit'){homeY=scrollY;fromTile=true;location.hash='v-'+d.id;openEdit(get(d.id));return}
+ if(d.a==='tdel'||d.a==='back'){const y=scrollY;save(d.id,{gone:d.a==='tdel'||undefined});render();scrollTo(0,y);toast(d.a==='tdel'?d.id:null);return}
  if(d.f){filter=d.f;render();return}
  if(d.s){notes();const y=scrollY;save(v.id,{status:d.s,...(d.s==='posted'&&!res(v).posted?{res:{...res(v),posted:today()}}:{})});render();scrollTo(0,y);return}
  if(d.j){$(d.j)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(d.a==='add')add();
  if(d.a==='edit'){notes();openEdit(v)}
- if(d.a==='cancel'){editing=null;if(pend[v.id]?.fresh&&!v.hook){delete pend[v.id];location.hash='list'}else render()}
+ if(d.a==='cancel'){editing=null;if(pend[v.id]?.fresh&&!v.hook){delete pend[v.id];location.hash='list'}else if(!leave())render()}
  if(d.a==='reset'){if(b.dataset.ok){editing=null;save(v.id,{hook:undefined,type:undefined,script:undefined,shots:undefined,caption:undefined});render();scrollTo(0,0)}else{b.dataset.ok=1;b.textContent='Tap again to replace your version'}}
  if(d.a==='del'){if(b.dataset.ok){editing=null;if(pend[v.id]?.fresh)delete pend[v.id];else save(v.id,{gone:true});location.hash='list'}else{b.dataset.ok=1;b.textContent='Tap again to delete'}}
  if(d.a==='copy'){try{await navigator.clipboard.writeText(v.caption);b.textContent='Copied'}catch(x){const r=document.createRange();r.selectNodeContents(app.querySelector('.cap'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected. Now copy it.'}setTimeout(()=>b.textContent='Copy caption',2500)}
@@ -544,8 +563,8 @@ app.addEventListener('submit',e=>{e.preventDefault();
  const v=cur(),d=readForm();
  if(!d.hook.trim()){$('e-hook').focus();return}
  const shots=[...new Set(d.shots.split('\n').map(s=>s.trim()).filter(Boolean))];editing=null;
- const n={hook:d.hook.trim(),type:d.type,script:d.script.trim(),shots,done:v.done.filter(x=>shots.includes(x)),caption:d.caption.trim(),fresh:0};for(const k in n)if(JSON.stringify(n[k])===JSON.stringify(v[k]))delete n[k];save(v.id,n);render();scrollTo(0,0)});
-addEventListener('hashchange',()=>{if(!$('pr').hidden)close();const v=cur();if(!v||editing!==v.id)editing=null;render();scrollTo(0,/^#(v-|r-|results)/.test(location.hash)?0:homeY)});
+ const n={hook:d.hook.trim(),type:d.type,script:d.script.trim(),shots,done:v.done.filter(x=>shots.includes(x)),caption:d.caption.trim(),fresh:0};for(const k in n)if(JSON.stringify(n[k])===JSON.stringify(v[k]))delete n[k];save(v.id,n);if(!leave()){render();scrollTo(0,0)}});
+addEventListener('hashchange',()=>{if(!$('pr').hidden)close();const v=cur();if(!v||editing!==v.id){editing=null;fromTile=false}render();scrollTo(0,/^#(v-|r-|results)/.test(location.hash)?0:homeY)});
 
 /* teleprompter */
 let raf=0,last=0,pos=0,run=false,cdt,lock=null,P={size:Math.min(64,Math.max(34,innerWidth*.095)),speed:45,flip:false,...ls('prompter')};
