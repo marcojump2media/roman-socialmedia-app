@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Film list"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
 <style>
+@font-face{font-family:Inter;src:url(INTER) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#0C2340;--deep:#081a30;--orange:#EF9F27;--warm:#f8f6f2;--pink:#f3adbf;--blue:#2c69b8;--red:#bf3529;--line:#ddd6ca;--soft:#55606e}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -165,7 +165,8 @@ async function connect(){
   const m={};s.docs.forEach(d=>m[d.id]={...d.data()});saved=m;
   if(!s.metadata.fromCache){clearTimeout(slow);if(!ready)say('');ready=true;Object.keys(pend).forEach(flush)}
   soft()},()=>{clearTimeout(slow);local('Lost the shared copy. Changes are saving on this phone only. Reopen the page to reconnect.')})}
-const soft=()=>{if(!editing&&!$('rf')&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)||document.activeElement?.type==='checkbox')render()};
+let stale=false;
+const soft=()=>{if(app.querySelector('.menu')){stale=true;return}if(!editing&&!$('rf')&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)||document.activeElement?.type==='checkbox')render()};
 
 const LOGO='<svg class="logo" viewBox="138 88 386 438" role="img" aria-label="LeSage Performance"><path fill="#fff" fill-rule="evenodd" d="M140 163 218 90V364H268V211H444A78 78 0 0 1 444 368H346V446L268 524V429H140ZM346 274V302H440A14 14 0 0 0 440 274Z"/><path fill="#EF9F27" d="M351 374H417L351 440Z"/></svg>';
 const col=t=>`--c:${T[t][1]};--t:${T[t][2]}`;
@@ -182,7 +183,7 @@ function home(){
  <div class="in"><div class="tabs">${Object.keys(F).map(k=>`<button data-f="${k}" aria-pressed="${k===filter}">${F[k]} ${n(k)}</button>`).join('')}</div>
  ${list.length?`<ul class="cards">${list.map(v=>filter==='gone'?`<li><div class="tile" style="${col(v.type)}"><h3>${esc(v.hook||'Untitled idea')}</h3><button class="quiet" data-a="back" data-id="${esc(v.id)}">Restore</button></div></li>`:`<li style="${col(v.type)}"><a class="tile" href="#v-${esc(v.id)}"><h3>${esc(v.hook||'Untitled idea')}</h3><div><span>${T[v.type][0]}</span><span>${filter==='all'&&v.status!=='todo'?F[v.status]:v.done.length?v.done.length+' of '+v.shots.length+' shots':v.shots.length+' shots'}</span></div></a><button class="dots" data-a="menu" data-id="${esc(v.id)}" aria-haspopup="true" aria-expanded="false" aria-label="Edit or delete: ${esc(v.hook||'Untitled idea')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button></li>`).join('')}</ul>`:`<p class="empty">${filter==='posted'?'Nothing posted yet. Mark a video Posted and it moves here.':filter==='filmed'?'Nothing waiting to post. Mark a video Filmed and it moves here.':'Nothing left to film.'}</p>`}
  <div class="row add"><button class="quiet" data-a="update">Copy my progress</button></div>
- <p class="foot">Say these in your own words. Tap Edit to change any line that doesn’t sound like you.${WEB?' Your ticks, notes, edits and results save on this device only. Add this page to your home screen and always open it from there, so your phone keeps them.':''}</p></div>`}
+ <p class="foot">Say these in your own words. Tap Edit to change any line that doesn’t sound like you.${mode==='db'?' Everything you change here, including edits, deletes, ticks, notes and results, shows up for everyone invited to this page.':WEB?' Your ticks, notes, edits and results save on this device only. Add this page to your home screen and always open it from there, so your phone keeps them.':''}</p></div>`}
 
 function video(v){
  const cs=v.src;
@@ -220,7 +221,7 @@ function results(){
  <section><h2>Every video, best first</h2><ul class="rows">${L.map(v=>`<li><a href="#r-${esc(v.id)}"><span>${esc(v.hook)}<small>${esc(line(v))}</small></span></a></li>`).join('')}</ul></section>
  <section><h2>Plan the next videos</h2><p style="margin-bottom:14px">Copy your results and paste them to Claude. It will suggest the next shot lists from what brought in clients.</p><button class="go" data-a="learn">Copy results for Claude</button></section>`
  :W.length?'':'<section><h2>No results yet</h2><p>Mark a video Posted, then come back 7 days later and log its numbers. You’ll see which topics bring in clients.</p></section>'}
- <details><summary>Back up or move to another phone</summary><p>Your results are saved on this device only. Copy a backup and keep it somewhere private.</p><div class="row"><button class="quiet" data-a="backup">Copy backup</button></div><label class="f" style="margin-top:18px">Restore a backup<textarea id="bk" rows="3" placeholder="Paste a backup here"></textarea></label><button class="quiet" data-a="restore">Restore</button><p id="bkm" role="status"></p></details></div>`}
+ <details><summary>Back up or move to another phone</summary><p>${mode==='db'?'Moving from the old page? Copy a backup there and paste it here.':'Your results are saved on this device only. Copy a backup and keep it somewhere private.'}</p><div class="row"><button class="quiet" data-a="backup">Copy backup</button></div><label class="f" style="margin-top:18px">Restore a backup<textarea id="bk" rows="3" placeholder="Paste a backup here"></textarea></label><button class="quiet" data-a="restore">Restore</button><p id="bkm" role="status"></p></details></div>`}
 function rform(v){const x=res(v),val=k=>has(x[k])?x[k]:'';
  return `<header class="vh" style="${col(v.type)}"><div class="in"><a class="back" href="#results">‹ Results</a><h1>${esc(v.hook)}</h1></div></header>
  <form class="in" id="rf"><p style="margin-bottom:20px">Open the reel in Instagram and tap View insights. Log it 7 days after posting so every video is compared fairly. Leave blank anything you can’t see.</p>
@@ -247,9 +248,9 @@ const openEdit=v=>{editing=v.id;draft={hook:v.hook,type:v.type,script:v.script,s
 let nt,armed=0;
 const notes=()=>{clearTimeout(nt);const v=cur(),e=$('notes');if(v&&e&&e.value!==v.notes)save(v.id,{notes:e.value})};
 
-/* tile menu. Delete only hides the video on this device, so it can always be restored */
+/* tile menu. Delete only hides the video, so it can always be restored */
 let fromTile=false,lastGone=null,tt;
-const shut=()=>{const m=app.querySelector('.menu');if(!m)return null;const b=m.parentNode.querySelector('.dots');b.setAttribute('aria-expanded','false');m.remove();return b};
+const shut=()=>{const m=app.querySelector('.menu');if(!m)return null;const b=m.parentNode.querySelector('.dots');b.setAttribute('aria-expanded','false');m.remove();if(stale){stale=false;setTimeout(soft)}return b};
 const toast=id=>{lastGone=id;clearTimeout(tt);$('toast').hidden=!id;if(id)tt=setTimeout(()=>toast(null),8000)};
 $('undo').onclick=()=>{const id=lastGone;toast(null);if(id){save(id,{gone:undefined});const y=scrollY;if(!editing&&!cur()&&!rcur())render();scrollTo(0,y)}};
 document.addEventListener('click',e=>{if(!e.target.closest('.menu,.dots'))shut()});

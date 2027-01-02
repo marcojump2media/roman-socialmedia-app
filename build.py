@@ -40,6 +40,8 @@ if errors:
 data = [{**v, "script": "\n\n".join(v["script"])} for v in videos]
 page = open("src/page.html", encoding="utf-8").read()
 photo = base64.b64encode(open("src/photo.webp", "rb").read()).decode()
+font = base64.b64encode(open("src/inter.woff2", "rb").read()).decode()
+page = page.replace("url(INTER)", f"url(data:font/woff2;base64,{font})")
 page = page.replace("url(HERO)", f"url(data:image/webp;base64,{photo})")
 page = page.replace("VIDEOS_JSON", json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c"))
 open("index.html", "w", encoding="utf-8").write(page)
